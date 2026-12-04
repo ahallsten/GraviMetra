@@ -305,3 +305,29 @@ Format: ID · date · decision · status · alternatives considered · evidence.
   - **Nits** (Kf curvature −0.061 vs −0.088 /mm², stale numbers after D-065, NEMA wire diameter, ADS1263 PGA mode) are fixed when the documents are next revised. Using −0.061 /mm² *reduces* the coil-position tempco in the error budget, so its figures are conservative.
 
   · **PROPOSED (Gate B)**.
+- **D-082** 2026-11-22 · Coil build plan and winding jig (`docs/phase2/COIL_WINDING.md`, `mech/coil_winder/`; implements D-070 and F-01).
+  - **Wire:** AWG 37 single-build solderable polyurethane (MW 79-C, e.g. Remington 37SNSP); heavy build excluded. Windings are identified by ribbon position (A-C-B-D, force and heater alternating) plus tags and continuity.
+  - **Layer winding with a synchronized traverse is mandatory:** ~13.8 turns per layer, 22 layers, OD 38.94 mm at N = 292 (0.11 mm margin).
+  - **N is a build parameter (245–292).** Wind a 3-layer test section, measure the OD, set N, and re-check at layer 10. The shunt follows (R_s ≈ 150 Ω × N/292).
+  - **Bobbin:** rolled 0.012 in 6061-O with a butt seam (slit), 25 mm extension and 3 mm lip as placeholders. Insulation is 25 µm polyimide film bonded with the impregnating epoxy.
+  - **Process:**
+    - wind dry at 35 gf per wire;
+    - run QC while the coil can still be rewound;
+    - capillary-impregnate with EPO-TEK 301 on the jig and rotate through gel;
+    - cure 24 h at 23 °C on the jig, then post-cure 65 °C / 2 h off it.
+  - **Jig:**
+    - NEMA17 direct-drive mandrel on 608 bearings, with a PETG taper-lock expanding sleeve;
+    - split cheek rings set by a 7.14 mm gauge;
+    - NEMA17 + T8×2 traverse with exact integer gearing;
+    - 5-pin hardened comb and felt-pad tensioners;
+    - Uno + CNC Shield V3 + TMC2209;
+    - all parts fit the X2D bed (~0.85 kg PETG). The sketch compiles for the Uno but hasn't run on hardware.
+  - **BOM ≈ $370:** coil materials ~$205, jig ~$165 (mostly estimates).
+  - **Consequences carried forward:**
+    - coil mass is 16.0 g, not 13.8 g;
+    - 4 flex leads instead of 2;
+    - R is 55.3 Ω per winding at N = 292 (NEMA bare diameter);
+    - hairpin imbalance up to 2.8 % of a turn (AC only, 58 ppm FS rms at 25 kHz).
+  - Rig option (CANDIDATE): closing C+D series-aiding through ~435 Ω stands in for the solid bobbin's damping (ζ 2.57), so one slit coil serves both tests.
+
+  · **PROPOSED (Gate B)** · evidence: `analysis/coil_winding.out.txt` (17 checks pass).

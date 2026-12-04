@@ -1,0 +1,244 @@
+EMFC coil build plan and winding-jig numbers (D-065 coil, D-070 jig).  Tags [DS]/[MC]/[SM]/[ASSUMED]/[CHOICE].
+Window: ID 33.05 / OD limit 39.05 / height 7.14 mm -> radial 3.00 mm, area 21.42 mm².  Bobbin 0.305 mm Al, insulation 0.04 mm, outer bond coat 0.03 mm [ASSUMED] -> 2.930 mm left for wire.
+
+1. Wire data (AWG 37) and the copper fill the design implies
+   NEMA MW 1000-2020 via MWS table [DS]: bare 0.1118/0.1143/0.1168 mm; single-build OD 0.1219/0.127/0.1321; heavy 0.1295/0.1397/0.1448; R' 1.608/1.68/1.758 ohm/m at 20 C.
+   Elektrisola NEMA/metric sheet [DS] agrees (single 0.119/0.126/0.132, heavy 0.132/0.138/0.145 mm);
+   it lists a recommended winding tension of 100 g and typical elongation 32% for AWG 37.
+   [PASS] R' from rho/A matches the NEMA nominal: 1.6803 Ω/m vs 1.680 Ω/m
+   fill needed for 4 x 292 turns, bare NEMA nominal 0.1143: 0.560 of the gross 3.0 x 7.14 window
+   fill needed for 4 x 292 turns, bare exact-AWG 0.1131 used in SM: 0.548 of the gross 3.0 x 7.14 window
+   ... and 0.573 of the net window once insulation and bond coat are taken out (F-01).
+   The SM study used 0.1131 mm; NEMA nominal is 0.1143 mm (+2.1 % area, -2.1 % R).
+
+2. Achievable fill and the radial build it needs for 4 x 292 turns (fill = packing x (d/OD)^2)
+   wire                            packing                                           fill  build mm  coil OD  vs 39.05
+   single build, NEMA nom 0.1270   orthocyclic (not reachable with crossing helices) 0.735      2.28    37.76  fits
+   single build, NEMA nom 0.1270   square layers, perfect                           0.636      2.64    38.47  fits
+   single build, NEMA nom 0.1270   layer winding, k_lay 1.05                        0.606      2.77    38.73  fits
+   single build, NEMA nom 0.1270   layer winding, k_lay 1.10                        0.578      2.90    38.99  fits
+   single build, NEMA nom 0.1270   random hand winding [F-01, ASSUMED]              0.486      3.45    40.10  DOES NOT FIT
+   single build, Remington 0.1245  orthocyclic (not reachable with crossing helices) 0.764      2.20    37.58  fits
+   single build, Remington 0.1245  square layers, perfect                           0.662      2.54    38.26  fits
+   single build, Remington 0.1245  layer winding, k_lay 1.05                        0.630      2.66    38.51  fits
+   single build, Remington 0.1245  layer winding, k_lay 1.10                        0.602      2.79    38.77  fits
+   single build, Remington 0.1245  random hand winding [F-01, ASSUMED]              0.506      3.32    39.83  DOES NOT FIT
+   heavy build, NEMA nom 0.1397    orthocyclic (not reachable with crossing helices) 0.607      2.76    38.72  fits
+   heavy build, NEMA nom 0.1397    square layers, perfect                           0.526      3.19    39.58  DOES NOT FIT
+   heavy build, NEMA nom 0.1397    layer winding, k_lay 1.05                        0.501      3.35    39.89  DOES NOT FIT
+   heavy build, NEMA nom 0.1397    layer winding, k_lay 1.10                        0.478      3.51    40.21  DOES NOT FIT
+   heavy build, NEMA nom 0.1397    random hand winding [F-01, ASSUMED]              0.402      4.18    41.55  DOES NOT FIT
+   -> Single build is required, and only a synchronized-traverse layer winding fits. Heavy build does not fit
+      even with perfect layers. Random hand winding (fill ~0.49) needs ~3.4 mm and rubs the top plate.
+
+3. Discrete layer plan with the traverse (ribbon of 4 wires, pitch 4 x OD per revolution)
+   Turns per layer = W/(4 OD) - 0.5 (a reversal loses 0..1 slot; planning value 0.5) [CHOICE].
+    wire OD  pitch t/layer layers k_lay  build coil OD  margin top-plate clr
+     0.1219  0.488   14.14     21  1.00  2.560   38.31   +0.74          0.72
+     0.1219  0.488   14.14     21  1.05  2.688   38.57   +0.48          0.59
+     0.1219  0.488   14.14     21  1.10  2.816   38.82   +0.23          0.46
+     0.1245  0.498   13.84     22  1.00  2.739   38.67   +0.38          0.54
+     0.1245  0.498   13.84     22  1.05  2.876   38.94   +0.11          0.40
+     0.1245  0.498   13.84     22  1.10  3.013   39.22   -0.17          0.27
+     0.1270  0.508   13.56     22  1.00  2.794   38.78   +0.27          0.49
+     0.1270  0.508   13.56     22  1.05  2.934   39.06   -0.01          0.35
+     0.1270  0.508   13.56     22  1.10  3.073   39.34   -0.29          0.21
+     0.1321  0.528   13.01     23  1.00  3.038   39.27   -0.22          0.24
+     0.1321  0.528   13.01     23  1.05  3.190   39.57   -0.52          0.09
+     0.1321  0.528   13.01     23  1.10  3.342   39.87   -0.82         -0.06
+     0.1397  0.559   12.28     24  1.00  3.353   39.90   -0.85         -0.07
+     0.1397  0.559   12.28     24  1.05  3.520   40.23   -1.18         -0.24
+     0.1397  0.559   12.28     24  1.10  3.688   40.57   -1.52         -0.41
+   Design case (Remington 37SNSP 0.1245 mm, k_lay 1.05): 22 layers, build 2.876 mm, OD 38.94 mm.
+   [PASS] design-case coil OD <= 39.05 mm: 38.94 mm, running clearance 0.40 mm/side
+   [PASS] heavy build at perfect layering exceeds the window (documents F-01): 39.90 mm > 39.05 -> heavy build excluded
+
+4. Turn count as a parameter: N_max from the measured layer pitch, and what N does to Km, R, P0, shunt
+   N_max = floor(n_layers_max x turns/layer), n_layers_max = floor(2.93 mm / layer pitch).
+   case                                     pitch mm t/layer layers  N_max N used
+   single 0.1245, k_lay 1.00                  0.1245   13.84     23    318    292
+   single 0.1245, k_lay 1.05                  0.1307   13.84     22    304    292
+   single 0.1245, k_lay 1.10                  0.1370   13.84     21    290    290
+   single 0.1245, k_lay 1.15                  0.1432   13.84     20    276    276
+   single 0.1270, k_lay 1.10                  0.1397   13.56     20    271    271
+   single 0.1321 (max), k_lay 1.10            0.1453   13.01     20    260    260
+   heavy 0.1397, k_lay 1.00                   0.1397   12.28     20    245    245
+   random hand winding, fill 0.49 of the net window: N_max ~ 249
+
+   Consequences (layer MLT, nominal R', k_lay 1.05, wire 0.1245 mm; P0 = ceil(P at +120 % FS)):
+       N   fill   R/wdg  Kf(A+B)  Km(A+B)  Km all  I_FS mA P_max mW P0 R28 P0 TC V_h rms  shunt
+     240  0.460    44.8    27.36     2.89    4.09    12.68     20.7     21    41    1.37    123
+     250  0.479    46.8    28.50     2.94    4.16    12.17     20.0     20    39    1.37    128
+     260  0.498    48.8    29.64     3.00    4.24    11.70     19.3     20    38    1.40    134
+     270  0.517    50.8    30.78     3.05    4.32    11.27     18.6     19    36    1.39    139
+     280  0.537    52.9    31.92     3.10    4.39    10.86     18.0     18    35    1.38    144
+     290  0.556    54.9    33.06     3.15    4.46    10.49     17.4     18    34    1.41    149
+     292  0.560    55.3    33.29     3.16    4.48    10.42     17.3     18    34    1.41    150
+   Shunt column keeps the ADS1263 full-scale voltage (1.56 V at FS): R_shunt ~ N (the shunt is picked after the
+   coil is wound and measured; OI-05). Coil voltage I x R stays ~constant because I ~ 1/N and R ~ N.
+   F-01 rule of thumb Km ~ sqrt(fill): Km(A+B) at fill 0.45 / 0.49 = 2.83 / 2.95; P0 (R28) = 22 / 20 mW.
+   [PASS] Km(A+B) with the TC16 magnet stays >= 1.6 x 1.25 = 2.0 (MC selection rule) down to N = 240: Km(A+B, N=240) 2.89, x0.719 for TC16 = 2.08
+
+5. Resistance per winding at 20 C (sum over layers of turns x 2 pi r), design case
+   winding length 32.92 m per wire, mean turn 112.7 mm
+   min R' (max bare d)   : 52.94 Ω per winding; A+B 105.9 Ω; all four 211.8 Ω
+   nominal               : 55.31 Ω per winding; A+B 110.6 Ω; all four 221.2 Ω
+   max R' (min bare d)   : 57.88 Ω per winding; A+B 115.8 Ω; all four 231.5 Ω
+   leads (150 mm each end) add 0.50 Ω per winding until trimmed.
+   [PASS] R per winding (nominal wire) within 4 % of the 56.8 ohm design: 55.31 Ω (-2.6%); spool tolerance alone is -4.3/+4.6 %
+   at 15 C: 54.22 ohm (alpha 3930 ppm/K)
+   at 20 C: 55.31 ohm (alpha 3930 ppm/K)
+   at 25 C: 56.40 ohm (alpha 3930 ppm/K)
+   at 30 C: 57.48 ohm (alpha 3930 ppm/K)
+   Windings wound together share length to ~0.1 %; R differences between them come from the spools (same lot
+   ~ +/-1 %, worst case NEMA +/-4.5 %). Series (A+B) and hairpin (C+D) both carry one current, so an R mismatch
+   changes neither the force nor the heater cancellation.
+
+6. Wire per spool and ordering
+   per wire: winding 32.9 m + leads 0.3 m + threading 1.5 m = 34.7 m per coil; a separate 3-layer test section (if unwound and discarded) costs 4.4 m
+   mass 0.0942 g/m (single build) -> 3.3 g per wire per coil, 13.1 g per coil
+   2 oz 37SNSP.125    602 m: 15 wire-lengths = 3 four-wire coil attempts if split into 4 payoff spools
+   4 oz 37SNSP.25     1204 m: 30 wire-lengths = 7 four-wire coil attempts if split into 4 payoff spools
+   8 oz 37SNSP.5      2408 m: 61 wire-lengths = 15 four-wire coil attempts if split into 4 payoff spools
+   AWG 37 is stocked in natural colour only [DS listing]; windings are identified by ribbon position, tags and
+   continuity, not colour. No small-quantity bondable AWG 37 is stocked (specialty order).
+
+7. Coil mass
+   copper 12.01 g, enamel 0.31 g, epoxy (70 % of voids + bond coat) 0.61 g, Al bobbin 35.1 mm long 2.98 g, polyimide 0.14 g -> 16.0 g
+   MC 4 / SM used 13.8 g (bobbin = coil height + 1 mm). The 25 mm extension and 3 mm lip add 2.3 g; total moving coil 16.0 g (+2.2 g) -> flag for the plant model.
+
+8. Winding tension, break strength and the pressure on the thin bobbin
+   break load ~ 2.36 N (241 gf, UTS 230 MPa [ASSUMED]); Rp0.2 load ~ 0.72 N (73 gf); Elektrisola recommended 100 gf = 96 MPa.
+   Chosen: 35 gf per wire (adjust 25..50 gf) [CHOICE]: stress 33.5 MPa = 15% of break, 48% of yield, 35% of the maker's figure.
+   elastic strain 2.9e-04 -> R +0.06% while under tension (recovers); no permanent stretch.
+   [PASS] winding tension below 50 % of the wire yield load: 48%
+   mandrel torque from 4 wires at the outer layer: 0.0267 m⋅N
+   Thick-winding model (discrete rings; core = PETG arbor through the slit sleeve + Al bobbin hoop):
+    gf/wire  E_PETG  naive sum  p_core  p_bobbin  sig_bob T_min layer slack layers
+         25    1.0G      2.41M   0.90M     0.46M    24.5M     -12.6gf            4
+         25    2.0G      2.41M   1.06M     0.36M    19.4M      -5.8gf            3
+         35    1.0G      3.38M   1.26M     0.64M    34.3M     -17.7gf            4
+         35    2.0G      3.38M   1.49M     0.51M    27.2M      -8.1gf            3
+         50    1.0G      4.82M   1.80M     0.91M    49.0M     -25.3gf            4
+         50    2.0G      4.82M   2.13M     0.72M    38.9M     -11.5gf            3
+        100    1.0G      9.65M   3.59M     1.82M    97.9M     -50.5gf            4
+        100    2.0G      9.65M   4.25M     1.45M    77.7M     -23.1gf            3
+   (pressures in MPa; T_min = lowest residual wire tension in any layer at the end of winding; slack = layers whose
+    tension the model drives below zero, i.e. loose inner turns. Contact modulus of the wire pack E_r 1.5 GPa [ASSUMED].)
+   [PASS] bobbin hoop stress during winding < 0.8 x yield of 6061-O (55 MPa) at 35 gf: 34.3 MPa (E_PETG 1.0 GPa case); 50 gf reaches 49 MPa -> stay <= 35 gf
+   After the epoxy cures and the mandrel is collapsed, the PETG share is released into the bonded bobbin: p_bobbin 0.71 MPa, hoop stress 38.0 MPa (cured winding ring E_theta 0.6 E_Cu [ASSUMED]).
+   [PASS] bobbin hoop stress after mandrel removal < yield of 6061-O: 38.0 MPa vs 55 MPa (1100-O at 34 MPa would be marginal -> use 6061-O or harder)
+   Unsupported bobbin, external-pressure buckling: long tube 0.125 MPa, 35 mm short tube (Windenburg-Trilling) 1.48 MPa, against 1.26 MPa of winding pressure.
+   RULE (required): winding pressure 1.26 MPa is 85% of the free-tube buckling pressure -> never slide a dry (unbonded) winding off
+   the mandrel; impregnate and cure on the mandrel first.
+   Inner-layer tension loss: with a compliant PETG core the inner layers relax as outer layers go on (column T_min).
+   This is normal for thick coils; the epoxy fixes the geometry, so it only matters for lay stability before
+   impregnation. Keep tension steady rather than high.
+
+9. Traverse kinematics, step resolution and wind time
+   lead 2 mm, 1/16 microstep: 1600 usteps/mm = 0.625 um/ustep; ribbon pitch 0.498 mm = 796.8 traverse usteps per mandrel rev (ratio 0.2490)
+   lead 8 mm, 1/16 microstep: 400 usteps/mm = 2.500 um/ustep; ribbon pitch 0.498 mm = 199.2 traverse usteps per mandrel rev (ratio 0.0622)
+   [PASS] traverse resolution <= 1 um per microstep (T8 x 2): 0.625 um
+   Gearing is exact: per mandrel step the firmware adds pitch_nm x S_T to an accumulator and steps the traverse
+   each time it passes lead_nm x S_M (integer Bresenham), so no error accumulates over 292 turns.
+     30 rpm: mandrel 1,600 steps/s, traverse 398 steps/s (lead 2), traverse speed 0.249 mm/s
+     60 rpm: mandrel 3,200 steps/s, traverse 797 steps/s (lead 2), traverse speed 0.498 mm/s
+    120 rpm: mandrel 6,400 steps/s, traverse 1,594 steps/s (lead 2), traverse speed 0.996 mm/s
+   [PASS] step rates at 120 rpm below the 20 kHz ISR tick / 2: 6400 steps/s
+   Lay error per layer from an OD error dOD is 55 x dOD; to stay below OD/4 per layer, dOD <= 0.56 μm (0.45%). A micrometer (+/-1..2 um) is not enough: measure 10 ribbon turns (40 wires, ~4.98 mm) with calipers (+/-0.02 mm -> +/-0.5 um per wire), then trim live on layer 1.
+   [PASS] mandrel motor torque margin >= 5: 9x
+   wind time at  30 rpm: 9.7 min turning + 3.7 min for 10 s layer pauses + ~5 min mid-check
+   wind time at  60 rpm: 4.9 min turning + 3.7 min for 10 s layer pauses + ~5 min mid-check
+   wind time at 120 rpm: 2.4 min turning + 3.7 min for 10 s layer pauses + ~5 min mid-check
+   Session total incl. setup, start/finish leads, test section and QC: ~2.5-3.5 h; then impregnation 0.5 h, rotation
+   during gel 3-4 h, cure 24 h at 23 C on the jig, post-cure 65 C / 2 h off the jig (EPO-TEK 301 [DS]).
+
+10. Mandrel / bobbin fit (PETG, expanding taper sleeve)
+   bobbin ID 32.44 mm (pole clearance 0.345 mm/side); sleeve OD relaxed 32.20 +/- 0.10 (print) -> slide-on clearance 0.14..0.34 mm
+   expansion range 0.80 mm on diameter over 8 mm travel (taper 1:10); needed 0.34..0.39 mm incl. a 0.1 mm PTFE/polyimide release wrap -> 4.9 mm travel = 7.0 turns of the M4 pull screws
+   [PASS] sleeve expansion range covers the bobbin ID + print error + release wrap: 0.80 >= 0.49 mm
+   contact pressure needed to carry the winding torque (mu 0.3): 1532 Pa -> finger-snug is plenty
+   taper half angle 2.86 deg < atan(mu) 17 deg -> self-locking; 3 push screws release it
+   slit opens to ~2.7 mm; bobbin spanning it at the full core pressure (fixed-fixed strip): 51 MPa
+   [PASS] bobbin over the sleeve slit stays elastic (6061-O): 51 MPa < 55
+   10 K room swing changes the PETG/Al fit by 15 um on diameter (negligible); post-cure is off the jig.
+
+11. Bobbin: rolled 0.012 in sheet (realistic path; no seamless ~33 mm thin-wall tube is stocked)
+   blank 102.77 x 35.14 mm (length = pi x mid-wall dia - seam gap 0.1 mm), bobbin mass 2.98 g
+   springback (elastic-perfectly-plastic sheet, t 0.305 mm): forming radius r0 that springs back to the bobbin mid-wall radius 16.37 mm
+   temper                     yield MPa former dia  free dia if formed on 32.44
+   1100-O                            34       30.3                         35.2
+   3003-O                            42       29.8                         35.9
+   6061-O (McMaster roll)            55       29.0                         37.2
+   3003-H14                         145       24.5                         48.4
+   1100-H18 / 1145-H19 shim         150       24.3                         49.2
+   -> 6061-O: form on the 30-31 mm steps of the printed former, then close on the mandrel. Hard shim springs back to ~2x the diameter and needs annealing (torch, marker-burn ~350-400 C).
+   6061-O formed directly on 32.44 (no over-bend) keeps a closing moment 1.04 N m/m: the seam film would see 137 MPa -> over-bend on the former first.
+   The butt seam is an electrical slit: rolled bobbin = 'slit' (zeta ~0). A solid (eddy-damped) bobbin needs a
+   seamless tube, not found in stock (UNRESOLVED); see 15 for an electrical substitute on the rig.
+
+12. Inductance (air core by filament summation; in-pot estimate from MC 5)
+   [PASS] filament air-core L agrees with Wheeler's multilayer formula within 5 %: 4.21 mH vs 4.33 mH
+   one winding (292 t): air 4.21 mH, in pot ~6.7 mH; A+B or C+D aiding x4: air 16.8 mH, pot ~27 mH; all four x16: air 67 mH
+   one winding in air at    1 kHz: Z = 55.3 + j26.4 ohm (|Z| 61, 26 deg)
+   one winding in air at   10 kHz: Z = 55.3 + j264.3 ohm (|Z| 270, 78 deg)
+   one winding in air at   25 kHz: Z = 55.3 + j660.9 ohm (|Z| 663, 85 deg)
+   ring/resonance check with a 100 nF film capacitor: f0 = 7.8 kHz (air); L = 1/((2 pi f0)^2 C)
+
+13. QC predictions for the user's instruments (Fluke 287, 33210A, SDS1204X-E)
+   drive A with 10 Vpp at 1 kHz: I 46.1 mA pk; open B/C/D ~2.43 Vpp; one turn = 8.3 mVpp (0.34%)
+   drive A with 10 Vpp at 10 kHz: I 17.6 mA pk; open B/C/D ~9.29 Vpp; one turn = 31.8 mVpp (0.34%)
+   Null method: join two windings anti-series (finish to finish) and scope the free starts: residual = dN x V_turn.
+   Pass: residual < 0.2 turn-equivalent at 10 kHz (< ~7 mVpp). A whole turn (or a shorted turn) reads ~1 turn.
+   Interwinding capacitance, adjacent ribbon neighbours (ASSUMED 50-150 pF/m over 33 m): 1.6-4.9 nF -> measure on the Fluke 287 nF range (feeds the 25 kHz heater-coupling estimate).
+   Insulation: each winding to each other winding and to the bobbin > 1 GOhm (Fluke 287 nS range < 1 nS) before
+   impregnation, after cure and after removal.
+
+14. Test section and mid-winding check (the OD you should see)
+   insulated bobbin dia 33.130 mm. Coil dia after n layers = 33.130 + 2 n x layer pitch (no bond coat yet).
+    layers  turns   k_lay 1.00   k_lay 1.05   k_lay 1.10   k_lay 1.15
+         3     42       33.877       33.914       33.952       33.989
+         6     83       34.624       34.699       34.773       34.848
+        10    138       35.620       35.744       35.869       35.993
+        14    194       36.616       36.790       36.965       37.139
+        18    249       37.612       37.836       38.060       38.284
+        21    291       38.359       38.620       38.882       39.143
+   Rule: after the 3-layer test section measure D3 at 3 angles; pitch h = (D3 - 33.130)/6; n_max = floor(2.93/h);
+   N = min(292, floor(n_max x turns per layer counted by the firmware)). Repeat at layer 10 (mid-check). Example: h at
+   k_lay 1.10 gives n_max 21 -> N 290. Km ~ sqrt(N) (section 4).
+
+15. Hairpin residuals and an electrical stand-in for the solid bobbin (rig)
+   lead-exit spread: start 0.0115 turn (groove 1.2 mm), finish 0.0164 turn (2 mm) -> |dN| <= 0.028 turn
+   residual heater force at 25 kHz with 12.8 mA rms: 20.29 μN rms (58.5 ppm of FS, AC only); SM assumed ~0.01 turn -> same order.
+   C+D closed series-aiding through   2698 ohm -> c 0.39 N s/m, open-loop zeta 0.50
+   C+D closed series-aiding through   1294 ohm -> c 0.79 N s/m, open-loop zeta 1.00
+   C+D closed series-aiding through    435 ohm -> c 2.03 N s/m, open-loop zeta 2.57 (= solid bobbin)
+   (Kf of C+D aiding = Kf of A+B. Shorting the spare pair emulates eddy damping on a slit bobbin; rig A/B only.)
+
+16. Epoxy (EPO-TEK 301, TDS Rev XIV Aug 2024 [DS])
+   100-200 cP at 23 C; pot life 1-2 h; cure 23 C / 24 h minimum, 65 C / 2 h recommended; Tg >= 65 C; NASA low
+   outgassing (E595); keep each mix <= 25 g (exotherm).
+   [PASS] one mix (3x the void volume) stays below the 25 g exotherm limit: 2.6 g
+   capillary penetration through 3.0 mm of pack (Washburn, r 10 um, 0.15 Pa s, 35 mN/m): ~8 s
+   [PASS] pot life (>= 60 min) covers impregnation (<= 30 min): 60 min > 30 min
+   [PASS] Tg after post-cure (>= 65 C) at least 30 K above service (<= 31 C incl. coil rise): 34 K
+
+17. PASS/FAIL summary
+   PASS  R' from rho/A matches the NEMA nominal  (1.6803 Ω/m vs 1.680 Ω/m)
+   PASS  design-case coil OD <= 39.05 mm  (38.94 mm, running clearance 0.40 mm/side)
+   PASS  heavy build at perfect layering exceeds the window (documents F-01)  (39.90 mm > 39.05 -> heavy build excluded)
+   PASS  Km(A+B) with the TC16 magnet stays >= 1.6 x 1.25 = 2.0 (MC selection rule) down to N = 240  (Km(A+B, N=240) 2.89, x0.719 for TC16 = 2.08)
+   PASS  R per winding (nominal wire) within 4 % of the 56.8 ohm design  (55.31 Ω (-2.6%); spool tolerance alone is -4.3/+4.6 %)
+   PASS  winding tension below 50 % of the wire yield load  (48%)
+   PASS  bobbin hoop stress during winding < 0.8 x yield of 6061-O (55 MPa) at 35 gf  (34.3 MPa (E_PETG 1.0 GPa case); 50 gf reaches 49 MPa -> stay <= 35 gf)
+   PASS  bobbin hoop stress after mandrel removal < yield of 6061-O  (38.0 MPa vs 55 MPa (1100-O at 34 MPa would be marginal -> use 6061-O or harder))
+   PASS  traverse resolution <= 1 um per microstep (T8 x 2)  (0.625 um)
+   PASS  step rates at 120 rpm below the 20 kHz ISR tick / 2  (6400 steps/s)
+   PASS  mandrel motor torque margin >= 5  (9x)
+   PASS  sleeve expansion range covers the bobbin ID + print error + release wrap  (0.80 >= 0.49 mm)
+   PASS  bobbin over the sleeve slit stays elastic (6061-O)  (51 MPa < 55)
+   PASS  filament air-core L agrees with Wheeler's multilayer formula within 5 %  (4.21 mH vs 4.33 mH)
+   PASS  one mix (3x the void volume) stays below the 25 g exotherm limit  (2.6 g)
+   PASS  pot life (>= 60 min) covers impregnation (<= 30 min)  (60 min > 30 min)
+   PASS  Tg after post-cure (>= 65 C) at least 30 K above service (<= 31 C incl. coil rise)  (34 K)
+   17 PASS, 0 FAIL

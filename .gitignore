@@ -44,3 +44,6 @@ mech/**/scratch/
 
 # CAD tooling environment (build123d needs Python < 3.15)
 .venv-cad/
+
+# Render-only preview mesh (regenerate with mech/coil_winder/render_overview.py)
+mech/coil_winder/exports/coil_winder_asm_preview.stl

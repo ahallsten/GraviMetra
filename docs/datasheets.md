@@ -53,6 +53,11 @@ For new parts, add a row with the manufacturer URL and revision instead of commi
 | IDEC XW1E-BV402M-R | E-stop, 2NC, Ø40 (CANDIDATE) | — | https://cdn.shopify.com/s/files/1/1381/0993/files/IDC-XW1E-BV402M-R.pdf (distributor copy; prefer idec.com) | read 2026-11-22 |
 | lcdwiki MAR3501 | 3.5" shield outline (generic, ASSUMED for the user's board) | — | https://pccomponents.com/datasheets/ARDUI-MAR3501.pdf | Rev 1.0 |
 | StepperOnline 17HS08-1004S drawing | Trickler motor envelope | — | https://www.omc-stepperonline.com/download/17HS08-1004S.pdf | drawing 2018-08-18 |
+| MWS copper magnet-wire data | AWG 37 NEMA dimensions, Ω/m (D-082) | — | https://mwswire.com/wp-content/uploads/2024/01/MWS-copper-magnet-wire-data.pdf | NEMA MW 1000-2020 basis, 2024-01 |
+| Elektrisola EnCuWire NEMA/metric | Wire cross-check; winding tension 100 g | — | https://www.elektrisola.com/Attachments/TechnicalDataBySize/ELEKTRISOLA_EnCuWire_NEMAmetric_Datasheet_eng.pdf | NEMA MW 1000 rev 1997/2012 |
+| Remington 37SNSP | Coil wire, MW 79-C, natural only | — | https://remingtonindustries.com/magnet-wire/magnet-wire-37-awg-enameled-copper-6-spool-sizes | accessed 2026-11-22; 8 oz $25.59 |
+| EPO-TEK 301 | Coil impregnation epoxy | — | https://products.meridianadhesives.com/storage/downloads/bjmbyotbrbkyg8dpbwqlggzjq4v5i0tw/301.pdf | TDS Rev XIV Aug 2024; 1 lb ~$99–110 (testequity.com, 2026-11-22) |
+| McMaster aluminium rolls | 6061-O 0.012 in bobbin sheet | — | https://www.mcmaster.com/aluminum-rolls | price not retrieved |
 | Sartorius WZB254-NC | Benchmark weigh cell | Sartorius_WZB254-NC_Benchmark_Datasheet.pdf | — | Aug 2026 copy |
 
 Every row needs re-verification against the current revision before it drives a design decision (CLAUDE.md rule).
