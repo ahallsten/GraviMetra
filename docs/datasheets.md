@@ -44,6 +44,11 @@ For new parts, add a row with the manufacturer URL and revision instead of commi
 | MCUFRIEND 3.5" shield current | Display power (ASSUMED until measured, OI-21) | — | https://forum.arduino.cc/t/mcufriend-3-5-touchscreen-backlight-mod-possible/562286 ; http://www.lcdwiki.com/3.5inch_Arduino_Display-UNO | read 2026-11-22 (400 mA; 1.12 W) |
 | StepperOnline 17HS08-1004S | Trickler motor (ASSUMED, not chosen) | — | https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-16ncm-22-6oz-in-1a-3-7v-42x42x20mm-4-wires.html | search summary 2026-11-22 (1.0 A, 3.5–3.7 Ω) |
 | StepperOnline NEMA 8 + 19:1 gearbox | Check-mass motor (ASSUMED, not chosen) | — | https://www.omc-stepperonline.com/nema-8-stepper-motor-bipolar-l-38mm-w-gear-ratio-19-1-planetary-gearbox.html | search summary 2026-11-22 (0.6 A, 10 Ω) |
+| RM68140 | LCD controller (D-078) | not committed (linked) | https://www.melt.com.ru/docs/RM68140_datasheet_V0.3_20120605.pdf (third-party host) | Rev 0.3, 2012-06-05; §9.6.1 8080 timing (twc 50 ns, twrl/twrh 15 ns) |
+| 74HC245 | Shield bus buffer | not committed (linked) | https://www.onsemi.com/pdf/datasheet/mc74hc245a-d.pdf ; https://www.ti.com/lit/ds/symlink/sn74hc245.pdf | onsemi Rev 18 Jul 2024; TI SCLS131F Aug 2022; tpd max 70 ns at 3.0 V / 85 °C, no minimum published |
+| LVGL v9.6.0 | HMI library | — | https://github.com/lvgl/lvgl/tree/v9.6.0 | released 2026-09-16; lv_conf_template.h, requirements |
+| MCUFRIEND_kbv touch calibration sketch | Touch pin variants | — | https://github.com/prenticedavid/MCUFRIEND_kbv/blob/master/examples/TouchScreen_Calibr_native/TouchScreen_Calibr_native.ino | read 2026-11-22 |
+| ST AN2834 | ADC accuracy, I/O crosstalk (rule A14) | — | https://www.st.com/resource/en/application_note/cd00211314-how-to-optimize-the-adc-accuracy-in-the-stm32-mcus-stmicroelectronics.pdf | Rev 10 Oct 2024; seen via search summaries only |
 | Sartorius WZB254-NC | Benchmark weigh cell | Sartorius_WZB254-NC_Benchmark_Datasheet.pdf | — | Aug 2026 copy |
 
 Every row needs re-verification against the current revision before it drives a design decision (CLAUDE.md rule).

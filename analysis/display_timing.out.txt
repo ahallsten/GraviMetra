@@ -1,0 +1,235 @@
+
+================================================================================================
+§0  Inputs
+================================================================================================
+CPU clock 170 MHz, cycle 5.88 ns. GPIO write spacing >= 2 cycles (RM0440 9.2).
+Frame 480x320 RGB565 = 307,200 bytes on the 8-bit bus (2 bus cycles per pixel).
+RM68140 Rev 0.3 write timing: twc 50, twrl 15, twrh 15, tdst 10, tdht 10, tcs 15 ns (min).
+RM68140 read: ID trc 160 / trdl 45 / trdh 90 / trat <= 60 ns; frame memory trcfm 450 / trdlfm 355 / tratfm <= 340 ns.
+74HC245 @ 3.0 V: tpd max 55 (25 C) / 70 (85 C) ns, DIR/OE->out 110 ns, tt 27 ns, VIH 2.1 V VIL 0.9 V. No tpd min.
+74HC245 @ 4.5 V: tpd max 15 (25 C) / 19 (85 C) ns, DIR/OE->out 28 ns, tt 15 ns, VIH 3.15 V VIL 1.35 V. No tpd min.
+74HC245 levels interpolated: VCC 3.3 V -> VIH 2.31 V, VIL 0.99 V; VCC 5.0 V -> VIH 3.50 V.
+RM68140 IOVCC abs max 5.0 V, VIN <= IOVCC + 0.3 V; operating IOVCC 1.65..3.6 V -> a 245 driving the panel must
+  run at the panel's IOVCC (~3.3 V) unless the shield level-shifts again (inference; DMM check OI-21).
+
+================================================================================================
+§1  Pin check: LCD lines vs touch, ADC instance, 5 V tolerance, timer AF, neighbours (LQFP100)
+================================================================================================
+
+Current map (CONTROLLER_IO.md Rev 2 / pin_budget.out.txt):
+  signal   pin     # io     5V  ADC (fast = IN1..5)      timer AF                           neighbours
+  LCD_D0   PE8    39 FT_a   yes ADC3_IN6                 AF2:TIM1_CH1N                      38:PE7 V12_SENSE | 40:PE9 LCD_D1
+  LCD_D1   PE9    40 FT_a   yes ADC3_IN2f                AF2:TIM1_CH1                       39:PE8 LCD_D0 | 41:PE10 LCD_D2
+  LCD_D6   PE14   45 FT     yes -                        AF2:TIM1_CH4 AF6:TIM1_BKIN2        44:PE13 LCD_D5 | 46:PE15 LCD_D7
+  LCD_D7   PE15   46 FT     yes -                        AF2:TIM1_BKIN AF6:TIM1_CH4N        45:PE14 LCD_D6 | 47:PB10 STEP2
+  LCD_RD   PC11   80 FT_f   yes -                        AF4:TIM8_CH2N                      79:PC10 TMC_UART | 81:PC12 LCD_RST
+  LCD_WR   PB13   52 TT_a   NO  ADC3_IN5f                AF6:TIM1_CH1N                      51:PB12 POS_A  <-- SERVO ANALOG | 53:PB14 CM_HOME
+  LCD_RS   PC5    31 TT_a   NO  ADC2_IN11                AF2:TIM15_BKIN AF6:TIM1_CH4N       30:PC4 POS_B  <-- SERVO ANALOG | 32:PB0 SAFE_CHAIN_OK
+  LCD_CS   PD10   57 FT_a   yes ADC3_IN7                 -                                  56:PD9 MOT_SEL1 | 58:PD11 VM_SENSE
+  LCD_RST  PC12   81 FT     yes -                        AF4:TIM8_CH3N                      80:PC11 LCD_RD | 82:PD0 CAN_RX
+
+Proposed map (LCD_WR -> PD12, LCD_RS -> PD13; everything else unchanged):
+  signal   pin     # io     5V  ADC (fast = IN1..5)      timer AF                           neighbours
+  LCD_D0   PE8    39 FT_a   yes ADC3_IN6                 AF2:TIM1_CH1N                      38:PE7 V12_SENSE | 40:PE9 LCD_D1
+  LCD_D1   PE9    40 FT_a   yes ADC3_IN2f                AF2:TIM1_CH1                       39:PE8 LCD_D0 | 41:PE10 LCD_D2
+  LCD_D6   PE14   45 FT     yes -                        AF2:TIM1_CH4 AF6:TIM1_BKIN2        44:PE13 LCD_D5 | 46:PE15 LCD_D7
+  LCD_D7   PE15   46 FT     yes -                        AF2:TIM1_BKIN AF6:TIM1_CH4N        45:PE14 LCD_D6 | 47:PB10 STEP2
+  LCD_RD   PC11   80 FT_f   yes -                        AF4:TIM8_CH2N                      79:PC10 TMC_UART | 81:PC12 LCD_RST
+  LCD_WR   PD12   59 FT_a   yes ADC3_IN9                 AF2:TIM4_CH1                       58:PD11 VM_SENSE | 60:PD13 LCD_RS
+  LCD_RS   PD13   60 FT_a   yes ADC3_IN10                AF2:TIM4_CH2                       59:PD12 LCD_WR | 61:PD14 spare
+  LCD_CS   PD10   57 FT_a   yes ADC3_IN7                 -                                  56:PD9 MOT_SEL1 | 58:PD11 VM_SENSE
+  LCD_RST  PC12   81 FT     yes -                        AF4:TIM8_CH3N                      80:PC11 LCD_RD | 82:PD0 CAN_RX
+
+Timer AFs on the strobe pins: PB13 has only TIM1_CH1N (AF6) and TIM1 runs STEP1 -> no free timer output;
+  PD12 = TIM4_CH1 (AF2), TIM4 is unused in the candidate map. PB13/PC5 are TT_a (3.6 V max); PD12/PD13 are FT_a.
+Current map: strobe adjacent to a servo analog pin = True, touch line only on ADC1/ADC2 = True.  Proposed: False, False.
+
+================================================================================================
+§2  CPU bit-bang write timing (D0..D7 = one STRB to GPIOE->ODR byte 1, WR on another port via BSRR)
+================================================================================================
+CPU floor: 3 GPIO writes x 2 cycles + 2 cycles loop (ASSUMED) = 8 cycles = 47.1 ns/byte; RM68140 twc floor 50 ns = 9 cycles.
+
+corner                                         N cyc   ns/B   MB/s  Mpx/s frame ms 1/10 ms 1/20 ms WR fall/data @ slack ns verify ns
+G: Guaranteed: HC245 @ 3.3 V, datasheet only      34  200.0   5.00   2.50     61.4    6.15    3.07        -18/-16      2.4       2.4
+E: Expected: HC245 @ 3.3 V, same board            15   88.2  11.33   5.67     27.1    2.71    1.36          -8/-6      2.5       2.5
+5: HC245 @ 5 V (OI-21; levels not guaranteed)     15   88.2  11.33   5.67     27.1    2.71    1.36          -8/-6      0.5       0.5
+D: No buffer (reference only)                      9   52.9  18.89   9.44     16.3    1.63    0.81          -5/-3      3.4       2.9
+  G: no tpd min in any HC245 datasheet -> spread = tpd max (3.0 V column, 85 C)
+  E: ASSUMED spread 15 ns between two HC245 paths; measure at bring-up
+  5: spread = tpd max (4.5 V, 85 C)
+  D: GPIO OSPEEDR=01 tr/tf 9 ns @ 50 pF (DS Table 55)
+Schedule columns: WR fall and data-store positions in CPU cycles before the WR rise (WR rise = cycle 0).
+Firmware: the byte period is a calibration value. Default = corner G (guaranteed); corner E only after the
+  bring-up GRAM write/read-back sweep passes with >= 2 extra cycles of margin (bring-up check B4).
+Per-flush command overhead: 11 bytes + RS/CS toggles = 2.32 us (G) per flush.
+
+Read strobe (RD low until sampling), 245 at 3.3 V incl. DIR turnaround: ID read >= 250 ns (trdl 45), frame-memory read >= 530 ns (trdlfm 355).
+  Assumes the data 245 DIR follows RD (OI-21 DMM check). If DIR is tied, reads are impossible: use the
+  write-only bring-up path (visual test pattern) and skip the read-back sweep.
+
+================================================================================================
+§3  DMA-driven options (no FMC on the G491: RM0440 Table 2 'FSMC No')
+================================================================================================
+DMA request-to-write latency L in [6, 19] cycles (35..112 ns); 8 cycles per repeated transfer; bus use <= 0.67 (AN2548 margin).
+
+option                                                     corner   ns/B   MB/s frame ms bus use  detail
+C2: 3 DMA ch. (WR fall, data, WR rise) on TIM4 CC1..3, WR any pin G         453   2.21    139.1    0.31  P=77 cyc, requests at 0/19/48
+C1: WR = TIM PWM output + 1 DMA/byte (needs exact-N stop)  G         265   3.78     81.3    0.18  P=45 cyc, WR rise at 16, request at -19
+C3: QUADSPI dual-flash as 8-bit bus (WR = CLK), re-pin     G         188   5.31     57.8       -  prescaler 32
+C2: 3 DMA ch. (WR fall, data, WR rise) on TIM4 CC1..3, WR any pin E         341   2.93    104.8    0.41  P=58 cyc, requests at 0/19/38
+C1: WR = TIM PWM output + 1 DMA/byte (needs exact-N stop)  E         147   6.80     45.2    0.32  P=25 cyc, WR rise at 7, request at -18
+C3: QUADSPI dual-flash as 8-bit bus (WR = CLK), re-pin     E          82  12.14     25.3       -  prescaler 14
+C1 blocker: N bytes must give exactly N WR pulses. That needs a repetition counter (TIM1/8/20 16-bit,
+  TIM15/16/17 8-bit) or a second slave timer gating the WR timer. TIM1/2/3/8/20/15 are all taken (A10, heater)
+  and TIM16/17 channel pins are all assigned -> not feasible without a timer re-allocation.
+C3 blockers: (1) dual-flash sends nibbles of two bytes per CLK (RM0440 20.3.4: even bytes -> FLASH 1, odd ->
+  FLASH 2), so every pixel needs a CPU nibble shuffle (~5 cycles/px ASSUMED); (2) D0..D3 must move to
+  BK2_IO0..3 = PD4..PD7 (USART2 scale port + ADC_START) or PC1(TT)/PC2/PC3/PD7; (3) no reference design
+  found -> UNVERIFIED trick. WR = PE10 (QUADSPI_CLK, ADC3_IN14) and CS = PE11 (BK1_NCS, ADC3_IN15) would
+  keep touch on ADC3. Rejected for Rev A.
+FMC: not on the G491 (any package). The G474VET6 has an FSMC, but its 8-bit bus pins (PD14/PD15/PD0/PD1/
+  PE7..PE10) differ from PE8..PE15 and D-069 keeps the G491 -> not pursued.
+
+================================================================================================
+§4  CPU load and servo-ISR impact; LVGL refresh scenarios
+================================================================================================
+Render cost ASSUMED: text 12.0 cyc/px, mixed 6.0, fill 1.5; flush overhead 2000 cyc/chunk.
+
+scenario                                         approach                                   CPU ms/upd  wall ms  CPU %
+W2: weight, 2 digits change, per-digit objects   A-G: CPU bit-bang, guaranteed timing             4.77     4.77    9.5
+W2: weight, 2 digits change, per-digit objects   A-E: CPU bit-bang, expected timing               2.51     2.51    5.0
+W2: weight, 2 digits change, per-digit objects   C2-E: 3-channel DMA, expected timing             0.79     6.90    1.6
+W2: weight, 2 digits change, per-digit objects   C3-E: QUADSPI + DMA (rejected, reference)        1.03     1.68    2.1
+W7: weight label 400x90 redrawn whole            A-G: CPU bit-bang, guaranteed timing            17.00    17.00   34.0
+W7: weight label 400x90 redrawn whole            A-E: CPU bit-bang, expected timing               8.95     8.95   17.9
+W7: weight label 400x90 redrawn whole            C2-E: 3-channel DMA, expected timing             2.81    24.62    5.6
+W7: weight label 400x90 redrawn whole            C3-E: QUADSPI + DMA (rejected, reference)        3.66     5.99    7.3
+W7 at 10 Hz                                      A-G: CPU bit-bang, guaranteed timing            17.00    17.00   17.0
+W7 at 10 Hz                                      A-E: CPU bit-bang, expected timing               8.95     8.95    9.0
+W7 at 10 Hz                                      C2-E: 3-channel DMA, expected timing             2.81    24.62    2.8
+W7 at 10 Hz                                      C3-E: QUADSPI + DMA (rejected, reference)        3.66     5.99    3.7
+Status bar + progress 400x24                     A-G: CPU bit-bang, guaranteed timing             4.20     4.20    4.2
+Status bar + progress 400x24                     A-E: CPU bit-bang, expected timing               2.06     2.06    2.1
+Status bar + progress 400x24                     C2-E: 3-channel DMA, expected timing             0.42     6.57    0.4
+Status bar + progress 400x24                     C3-E: QUADSPI + DMA (rejected, reference)        0.64     1.60    0.6
+Full-screen change 480x320 (screen switch)       A-G: CPU bit-bang, guaranteed timing             67.1     67.1   once
+Full-screen change 480x320 (screen switch)       A-E: CPU bit-bang, expected timing               32.8     32.8   once
+Full-screen change 480x320 (screen switch)       C2-E: 3-channel DMA, expected timing              6.6    105.0   once
+Full-screen change 480x320 (screen switch)       C3-E: QUADSPI + DMA (rejected, reference)        10.2     25.5   once
+Continuous full-screen redraw: max frame rate    A-G: CPU bit-bang, guaranteed timing                      67.1  14.9Hz
+Continuous full-screen redraw: max frame rate    A-E: CPU bit-bang, expected timing                        32.8  30.5Hz
+Continuous full-screen redraw: max frame rate    C2-E: 3-channel DMA, expected timing                     105.0   9.5Hz
+Continuous full-screen redraw: max frame rate    C3-E: QUADSPI + DMA (rejected, reference)                 25.5  39.2Hz
+
+Servo ISR (10 kHz, ~400 cycles = 2.4 % CPU):
+  Bit-bang in thread mode, interrupts never masked: added entry latency <= 2 cycles (12 ns) on top of 12; the ISR only stretches one WR pulse (no 8080 max).
+  DMA (C2): CPU stalls behind DMA beats: <= 10 AHB2 accesses x 2 cycles = 20 cycles (0.12 us) per ISR if servo code/data sit in CCM SRAM; DMA bus use 0.41 of capacity during a flush.
+  Hardware-triggered ADC/DAC keep ISR jitter off the plant (SERVO_MEASURAND.md sec. 12) in both cases.
+
+================================================================================================
+§5  Touch: 4-wire resistive on the shared pins
+================================================================================================
+Analog reads: X on YP (drive XP high, XM low), Y on XM (drive YP high, YM low), Z on both. ADC lines = YP, XM.
+
+current map:
+  V1: YP=LCD_WR/PB13->ADC3_IN5; XM=LCD_RS/PC5->ADC2_IN11 (servo ADC only!); digital XP=LCD_D6/PE14, YM=LCD_D7/PE15   [MCUFRIEND_kbv TouchScreen_Calibr_native: 'most common configuration']
+  V2: YP=LCD_RS/PC5->ADC2_IN11 (servo ADC only!); XM=LCD_WR/PB13->ADC3_IN5; digital XP=LCD_D7/PE15, YM=LCD_D6/PE14   [same sketch: 'next common configuration']
+  V3: YP=LCD_CS/PD10->ADC3_IN7; XM=LCD_RS/PC5->ADC2_IN11 (servo ADC only!); digital XP=LCD_D0/PE8, YM=LCD_D1/PE9   [Arduino forum, 0x9341 shield (community)]
+  V4: YP=LCD_RS/PC5->ADC2_IN11 (servo ADC only!); XM=LCD_CS/PD10->ADC3_IN7; digital XP=LCD_D1/PE9, YM=LCD_D0/PE8   [Arduino forum, ILI9486 shield (community)]
+  -> current map needs ADC2 (servo ADC) for RS in every variant: True
+
+proposed map:
+  V1: YP=LCD_WR/PD12->ADC3_IN9; XM=LCD_RS/PD13->ADC3_IN10; digital XP=LCD_D6/PE14, YM=LCD_D7/PE15   [MCUFRIEND_kbv TouchScreen_Calibr_native: 'most common configuration']
+  V2: YP=LCD_RS/PD13->ADC3_IN10; XM=LCD_WR/PD12->ADC3_IN9; digital XP=LCD_D7/PE15, YM=LCD_D6/PE14   [same sketch: 'next common configuration']
+  V3: YP=LCD_CS/PD10->ADC3_IN7; XM=LCD_RS/PD13->ADC3_IN10; digital XP=LCD_D0/PE8, YM=LCD_D1/PE9   [Arduino forum, 0x9341 shield (community)]
+  V4: YP=LCD_RS/PD13->ADC3_IN10; XM=LCD_CS/PD10->ADC3_IN7; digital XP=LCD_D1/PE9, YM=LCD_D0/PE8   [Arduino forum, ILI9486 shield (community)]
+
+Plates always connect their two bus lines (no touch needed): X 300 Ω (D6<->RS in V1), Y 500 Ω (WR<->D7).
+  X plate, bus lines at opposite levels: 7.7 mA; VOH >= 2.80 V, VOL <= 0.50 V (R_out 65 Ω from DS Table 54)
+  Y plate, bus lines at opposite levels: 5.2 mA; VOH >= 2.96 V, VOL <= 0.34 V (R_out 65 Ω from DS Table 54)
+  If the 245s run at 5 V: VIH 3.50 V > VDD 3.3 V -> fails even unloaded (OI-21).
+
+Settling: tau = (R_Y + 2 R_out) x C_panel = 0.63 μs; 12-bit settle 9.0 tau = 5.7 μs -> use 10 μs per axis (ASSUMED, sweep at bring-up).
+ADC3 sampling: source <= 1.5 kΩ (ASSUMED) -> 92.5 cycles (slow-channel RAIN limit 3.9 kohm, DS Table 61, 12-bit), conversion 1.75 μs at 60 MHz.
+One touch read: 3 settles + 10 conversions (Z1 Z2, 4 X, 4 Y) + pin switching = 48.5 μs; at the LVGL 33 ms read period = 0.15 % of time.
+Interleaving: touch read runs in the same main-loop context as the LVGL flush (LVGL calls the indev read
+  between refreshes), so it can never overlap a bit-bang flush. During the read hold RD high and keep CS high
+  (V1/V2: WR is analog) or WR high (V3/V4: CS is analog); restore pin modes before the next flush.
+  With a DMA flush the read must skip while a transfer is active.
+
+================================================================================================
+§6  RAM budget: 112 KiB = SRAM1 80 + SRAM2 16 + CCM 16 (DS13122 sec. 3.5)
+================================================================================================
+Draw buffers (RGB565, 480 px wide): 1/10 = 30,720 B (32 rows), 1/20 = 15,360 B (16 rows); LVGL minimum = 1 row = 960 B; recommended >= 1/10 (LVGL docs).
+
+Firmware RAM excluding LVGL heap and draw buffers (ASSUMED sizes): 46.5 KiB
+   10.0 KiB  CCM    Main stack (bare metal, LVGL render + app) + ISR nesting  [LVGL: stack > 8 kB recommended; 4 ISR levels x ~0.5 KiB]
+    1.0 KiB  CCM    Servo state, coefficients, sigma-delta, ADC/DAC DMA buffers  [10 kHz loop, D-063]
+    4.0 KiB  CCM    Servo ISR code copied to CCM (zero-wait, no flash/ART jitter)  [optional; ~400-cycle ISR]
+    2.0 KiB  SRAM1  ADS1263 DRDY ring: 256 samples x 8 B  [0.2 s at 1200 SPS]
+    4.0 KiB  SRAM1  Readout filters (sinc^2 100 ms, sinc^3 0.33 s, CIC form)  [moving-sum rings at 1200 SPS would need ~9.5 KiB]
+    1.0 KiB  SRAM1  Span/temperature model, calibration records  [D-062 in-situ alpha]
+    1.0 KiB  SRAM1  Config S scale driver (RS-232 rings + parser)  [SCALE_DRIVER_SPEC.md]
+    4.0 KiB  SRAM1  USB CDC rings (RX 1 KiB, TX 2 KiB, EP buffers)  [USB PMA is separate]
+    2.0 KiB  SRAM1  Motion: TMC2209 UART, steppers, auger manager, planner
+    6.0 KiB  SRAM2  Fault history (32 x 64 B) + event/telemetry log  [SRAM2 is retained in Standby]
+    4.0 KiB  SRAM2  AtomicConfigStore working copy + staging
+    2.0 KiB  SRAM1  HMI requests, ui_model bindings, queues  [kUiRequestCapacity 16]
+    0.5 KiB  SRAM1  Touch filter + ADC3 housekeeping
+    3.0 KiB  SRAM1  HAL handles, C runtime .data/.bss
+    2.0 KiB  SRAM1  LVGL static (.data/.bss)  [LVGL docs: ~2 kB]
+
+option                                                      buffers  LV_MEM   total    free free %  SRAM1 fit
+R1: 1/20 single + LV_MEM 32 KiB (RECOMMENDED for bit-bang)    15.0K     32K   93.5K   18.5K  16.5%  yes (68.5 KiB in SRAM1)
+R2: 1/10 single + LV_MEM 32 KiB                               30.0K     32K  108.5K    3.5K   3.1%  NO (83.5 > 80) (83.5 KiB in SRAM1)
+R3: 1/20 double + LV_MEM 32 KiB (DMA path)                    30.0K     32K  108.5K    3.5K   3.1%  NO (83.5 > 80) (83.5 KiB in SRAM1)
+R4: 1/10 double + LV_MEM 32 KiB                               60.0K     32K  138.5K  -26.5K -23.7%  NO (113.5 > 80) (113.5 KiB in SRAM1)
+R5: 1/20 single + LV_MEM 48 KiB (LVGL 'many widgets')         15.0K     48K  109.5K    2.5K   2.2%  NO (84.5 > 80) (84.5 KiB in SRAM1)
+R6: 1/10 single + LV_MEM 64 KiB (LVGL v9.6 default)           30.0K     64K  140.5K  -28.5K -25.4%  NO (115.5 > 80) (115.5 KiB in SRAM1)
+SRAM2: 10.0 of 16 KiB
+CCM: 15.0 of 16 KiB
+LVGL v9.6 README: 'a typical UI needs ~100 kB RAM' -> this budget gives LVGL 49 KiB + the shared stack: keep the UI lean and measure.
+Rules: no style_opa < 255 or blend modes (each opens a 24 KiB simple layer, LV_DRAW_LAYER_SIMPLE_BUF_SIZE);
+  set LV_DRAW_LAYER_MAX_MEMORY to cap layers; LV_CACHE_DEF_SIZE 0; bitmap fonts in flash; no image decoders.
+
+================================================================================================
+§7  Sanity checks
+================================================================================================
+PASS  Proposed map: no LCD line adjacent to a servo analog input (LQFP100 +/-1)
+PASS  Proposed map: every touch-capable strobe (WR/RS/CS) on ADC3, none only on servo ADC1/ADC2
+PASS  Proposed WR/RS pins were spare in the candidate map and are not reserved
+PASS  Data bus D0..D7 on 5 V-tolerant pins (rule A11) in both maps
+PASS  Bit-bang schedule G meets RM68140 + 245 corners (independent corner enumeration)  (worst margin 2.4 ns)
+PASS  Bit-bang G: byte period >= GPIO fast-toggle floor and >= twc
+PASS  Bit-bang schedule E meets RM68140 + 245 corners (independent corner enumeration)  (worst margin 2.5 ns)
+PASS  Bit-bang E: byte period >= GPIO fast-toggle floor and >= twc
+PASS  Bit-bang schedule 5 meets RM68140 + 245 corners (independent corner enumeration)  (worst margin 0.5 ns)
+PASS  Bit-bang 5: byte period >= GPIO fast-toggle floor and >= twc
+PASS  Bit-bang schedule D meets RM68140 + 245 corners (independent corner enumeration)  (worst margin 2.9 ns)
+PASS  Bit-bang D: byte period >= GPIO fast-toggle floor and >= twc
+PASS  Servo ISR + added display latency fits its 100 us period with > 90 % headroom
+PASS  Weight readout (W2, 20 Hz) costs < 10 % CPU even at the guaranteed bit-bang timing  (9.5 %)
+PASS  Proposed map: all 4 touch variants read on ADC3 only
+PASS  X plate load: levels meet HC245 @ 3.3 V (VIH 2.31 V, VIL 0.99 V)  (margins 0.49 V / 0.49 V)
+PASS  Y plate load: levels meet HC245 @ 3.3 V (VIH 2.31 V, VIL 0.99 V)  (margins 0.65 V / 0.65 V)
+PASS  Touch ADC sampling time meets 2x the ASSUMED source impedance (DS Table 61)  (92.5 cycles)
+PASS  Settle delay covers 12-bit settling of the ASSUMED panel RC  (5.7 μs needed)
+PASS  1/10 buffer = 480*320/10*2 bytes
+PASS  R1 leaves >= 15 % of 112 KiB free (ASSUMED growth reserve)  (18.5 KiB free)
+PASS  R1 SRAM1 contents fit in 80 KiB (draw buffer + LV_MEM + DMA-visible buffers)
+PASS  SRAM2 allocation fits
+PASS  CCM allocation fits
+PASS  Frame time = bytes x byte period (unit consistency, corner G)
+PASS  Byte period E < byte period G (tighter corner is faster)
+PASS  Expected bit-bang is LCD-limited, not CPU-limited (twc-bound N > CPU floor)
+
+27/27 checks pass.
+
+================================================================================================
+Bottom line
+================================================================================================
+Bit-bang, guaranteed timing: 200 ns/byte -> full frame 61 ms; expected: 88 ns/byte -> 27 ms.
+Weight readout (2 digits, 20 Hz): 9.5 % CPU (G), 5.0 % (E). Full-screen change blocks the main loop 67 ms (G) / 33 ms (E).
+Servo ISR: unaffected (bit-bang is preemptible, no critical sections).
+RAM: R1 = 1/20 single buffer 15 KiB + LV_MEM 32 KiB -> 18.5 KiB free (17 %).
+Re-pin: LCD_WR PB13 -> PD12, LCD_RS PC5 -> PD13 (off the servo ADC pins' neighbours, touch on ADC3, WR on TIM4_CH1).

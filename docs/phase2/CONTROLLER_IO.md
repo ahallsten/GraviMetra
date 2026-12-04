@@ -2,6 +2,12 @@
 
 Rev 2 · 2026-11-22 (EMFC lines fixed by the servo study, D-063..D-069; LCD bus on 5 V-tolerant pins, D-056) · Source of numbers: `analysis/pin_budget.py` → `analysis/pin_budget.out.txt`; pin data extracted from DS13122 Rev 4, Tables 12–13 (`analysis/tools/extract_g4_pins.py`).
 
+
+> **Update 2026-11-22 (display timing, D-078, PROPOSED):**
+> - Re-pin LCD_WR PB13 → PD12 and LCD_RS PC5 → PD13, so all touch reads are on ADC3 and no strobe sits next to POS_A or POS_B. Spare list becomes PB2 PB6 PB13 PB15 PC0–PC3 PC5 PC15 PD14.
+> - New solver rules A13 and A14.
+> - Applied to the map at the CubeMX pass (OI-18). See `DISPLAY_TIMING.md`.
+
 ## Result
 
 | Package (STM32G491) | Usable I/O* | Config S only (39) | S + E (59) | S + E + Rev-B reserved (66) |

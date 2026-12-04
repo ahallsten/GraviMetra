@@ -221,3 +221,16 @@ Format: ID · date · decision · status · alternatives considered · evidence.
   - (b) elastomer stops ≤ 2 kN/m at the coil radius, so a hard cut is survivable.
 
   Recommendation: (a), keeping the stops as soft as the layout allows. Why: the parts cost a few dollars, and it protects the flexures in the one case the safety chain doesn't control · **UNRESOLVED, user decision at Gate B (OI-40)**.
+- **D-078** 2026-11-22 · Display bus and LVGL memory (`docs/phase2/DISPLAY_TIMING.md`, OI-12).
+  - **The LCD bus is bit-banged by the CPU in the main loop**, at the lowest priority and never masking interrupts. Each byte is one STRB to GPIOE ODR[15:8], with WR driven by BSRR. The G491 has no FMC, and no free timer gives an exact-N DMA burst.
+  - **Byte period is a calibration value:** 200 ns guaranteed (61 ms per full frame) through the 74HC245; ~88 ns expected (27 ms) after a write/read-back sweep at bring-up.
+  - **Load:** the servo ISR is unaffected (≤ 2 cycles of extra latency). The weight readout costs ≤ 10 % CPU with per-digit objects; a full screen change blocks the main loop for ≤ 67 ms.
+  - **LVGL v9 partial mode:** one 1/20-screen draw buffer (15 KiB) and LV_MEM_SIZE 32 KiB leave 17 % of the 112 KB SRAM free (the firmware's other needs are ASSUMED at 46.5 KiB).
+  - **Scheduling rule:** measurement, dispense stop, safety and the health supervisor run in interrupts above the main loop. The watchdog tolerates a main-loop period ≥ 100 ms.
+  - **Re-pin, zero pin cost:** LCD_WR PB13 → PD12 (TIM4_CH1, ADC3_IN9) and LCD_RS PC5 → PD13 (ADC3_IN10). All touch reads move to ADC3, and no LCD strobe sits next to POS_A or POS_B. New pin-solver rules:
+    - A13: touch-capable strobes go on ADC3 only;
+    - A14: no LCD line on an LQFP100 neighbour of a servo analog pin.
+
+    Applied to CONTROLLER_IO.md at the CubeMX pass (OI-18).
+
+  · **PROPOSED (Gate B)** · evidence: `analysis/display_timing.out.txt` (27 checks pass).
