@@ -14,6 +14,12 @@ No textbook index is in the repo, so **every method here is an outside method** 
 >
 > See `ERROR_BUDGET.md`.
 
+> **Review 2026-11-22 (D-081, F-02):** the y corner model in §4 item 3 is wrong.
+> - The y error comes from guide twist, ΔW/W = e·δ/(w·h). The y adjuster becomes a twist adjuster (≤ 0.84 µm for MET-09, ≤ 22 µm for dosing; OI-46).
+> - Guide blades can go to 0.05 mm (0.31 mg per 100 nm).
+>
+> See `research/PHASE2_REVIEW.md`.
+
 > **Update 2026-11-22 (D-057):** the magnet/coil study (`MAGNET_COIL.md`) reaches Km 4.4 N/√W (3.2 with a temperature-compensated grade), so the r = 15 condition (Km ≥ 1.6) is met with margin and full-scale coil power is ~6 mW, not 45 mW. Coil + bobbin is 13.8 g (15 g assumed here).
 
 1. **A DIY flat-part EMFC cell can reach AD520 class, but not with SendCutSend flexures.**

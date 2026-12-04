@@ -185,6 +185,11 @@ p95 of the maximum error over 0–520 g, including 0.2 mg of hysteresis:
 - **Rig confirmation:** a 15–30 °C span sweep measuring α, its curvature, lag τ and the non-tracking fraction.
 
 ## 7. Eccentric load (output §9)
+## 7. Eccentric load (output §9)
+
+> **Review F-02 (D-081):**
+> - The y mechanism used here, taken from EMFC_MECHANICS, is wrong: y comes from guide twist. So the 125 mg "y unadjusted" figure is not valid.
+> - The conclusion stands: y must be adjusted even for dosing, by a twist adjuster to ≤ 22 µm (≤ 0.84 µm for MET-09).
 
 - **MET-09:** 1.0 mg in x and 1.0 mg in y at 175 g, e = 25 mm, at the adjuster resolution (the mechanics allocation). Lock-in stability (OI-25) stays the open risk.
 - **Dosing:** with the coarse adjust, 0.30 mg (x) and 0.28 mg (y) at 10 g, e = 5 mm. **With y unadjusted, 125 mg.** The y adjuster must be set to ≤ ~10 µm for dosing too.

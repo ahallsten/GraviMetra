@@ -1,0 +1,177 @@
+PHASE 2 EMFC REVIEW: independent checks
+
+1. Coil window fit [WIRE]: 4 x 292 turns AWG 37 in 3.0 x 7.14 mm (D-065, D-070)
+   AWG formula (script)   d 0.1131 mm: copper 11.73 mm^2 in a 21.42 mm^2 window -> required copper fill 0.548
+   NEMA nominal bare      d 0.1143 mm: copper 11.98 mm^2 in a 21.42 mm^2 window -> required copper fill 0.560
+   AWG 37 OD [DS]: single 0.126-0.127 nom / 0.132 max mm; heavy 0.138-0.140 nom / 0.145 max mm
+   wire              packing                          Cu fill  build mm  excess mm  (3.0 mm window, 0.35 mm outer clearance)
+   single build nom  orthocyclic (ideal)                0.740      2.27      -0.73
+   single build nom  square layers (ideal)              0.641      2.62      -0.38
+   single build nom  good layer winding [ASSUMED]       0.571      2.94      -0.06
+   single build nom  random hand winding [ASSUMED]      0.490      3.43      +0.43  RUBS
+   single build max  orthocyclic (ideal)                0.680      2.47      -0.53
+   single build max  square layers (ideal)              0.589      2.85      -0.15
+   single build max  good layer winding [ASSUMED]       0.525      3.20      +0.20  tight
+   single build max  random hand winding [ASSUMED]      0.450      3.73      +0.73  RUBS
+   heavy build nom   orthocyclic (ideal)                0.618      2.72      -0.28
+   heavy build nom   square layers (ideal)              0.535      3.14      +0.14  tight
+   heavy build nom   good layer winding [ASSUMED]       0.477      3.52      +0.52  RUBS
+   heavy build nom   random hand winding [ASSUMED]      0.409      4.11      +1.11  RUBS
+   heavy build max   orthocyclic (ideal)                0.564      2.98      -0.02
+   heavy build max   square layers (ideal)              0.488      3.44      +0.44  RUBS
+   heavy build max   good layer winding [ASSUMED]       0.435      3.86      +0.86  RUBS
+   heavy build max   random hand winding [ASSUMED]      0.373      4.50      +1.50  RUBS
+   -> heavy build cannot fit even with perfect square layers; random hand winding overruns the outer
+      clearance with either build. No bobbin insulation or bond coat is in the 4.0 mm gap stack yet.
+   NEMA nominal AWG 37 resistance 1.680 ohm/m (script's d gives 1.716)
+   Turns that fit 3.0 mm at a realistic fill, and what changes (A+B force winding, C+D heater):
+     fill turns/wire  Kf N/A R_AB ohm    Km I_FS mA I_max mA  P0 mW P0 TC mW V @150 ohm
+     0.55        287    32.7    109.2  3.13   10.60    12.72     18       35     4.30 V
+     0.49        255    29.1     97.1  2.95   11.93    14.31     20       39     4.54 V
+     0.45        234    26.7     89.1  2.83   13.00    15.60     22       42     4.73 V
+     0.41        213    24.3     81.1  2.70   14.28    17.14     24       47     4.96 V
+   (V @150 ohm = 1.0 V return node + I_max x (shunt + coil); the 5 V rail and the op-amp swing limit it)
+
+2. Winding electrical numbers, recomputed with units (pint)
+   per wire R 55.57 Ω (doc 56.8 ohm with the formula diameter); A+B: Kf 33.29 N/A, R 111.1 Ω, Km 3.16 N/W⁰⋅⁵ (doc 3.13); all-series Km 4.47 N/W⁰⋅⁵ (doc 4.42)
+   I_FS 10.42 mA (doc 10.41), I_max 12.50 mA, P_max 17.4 mW -> P0 18 mW (doc 18); TC16 min Br P0 34 mW (doc 35)
+   heater rms voltage at P0 across R_h = R_AB: 1.41 V (doc 1.43)
+   -> arithmetic correct; the diameter difference only moves R by ~2 %. The open issue is the fit (section 1).
+
+3. Mechanics
+   [CHAIN] 1095 blade 10 x 0.05 x 2 mm, tension 0.000 N: chain K 10.6771 mN*m/rad vs sqrt(EIP)coth(kL) 10.6771 (+0.00 %)
+   [CHAIN] 1095 blade 10 x 0.05 x 2 mm, tension 1.842 N: chain K 11.8793 mN*m/rad vs sqrt(EIP)coth(kL) 11.8777 (+0.01 %)
+   [CHAIN] 1095 blade 10 x 0.05 x 2 mm, tension 6.000 N: chain K 14.4112 mN*m/rad vs sqrt(EIP)coth(kL) 14.4062 (+0.03 %)
+   lever plate 81.4 g, counterweight 187 g, J 13407 / 13927 g*cm^2, K_tot 59.0 / 66.1 mN*m/rad, f_n 1.056 / 1.097 Hz (doc 13407/13927, 59.0/66.1, 1.06/1.10)
+   2-DOF: M_tot 59.6 g at the coil, K_L 2.621 N/m, modes 1.066 Hz and 915 Hz (doc 59.6 g, 2.62 N/m, 1.07, 915)
+   zero error per 100 nm of null drift at full load: 0.42 mg (doc 0.42); x sensitivity e*dh/(L h): 5.95 ppm per um at e = 25 mm -> dh <= 0.96 um for 1 mg at 175 g (doc 0.96)
+
+3c. [FRAME] Roberval guide: 175 g, rigid links, blades as Timoshenko beams; coupling force = measurand
+   centred load, nominal geometry: coupling carries 0.999992745 of W (guide shunts the rest)
+   nominal geometry, eccentric (25, 0) mm: change +1.0391 ppm
+   nominal geometry, eccentric (0, 25) mm: change +0.0000 ppm
+   x: hinge-spacing mismatch dh = 10 um, e_x = 25 mm: +60.55 ppm vs doc formula e*dh/(L*h) 59.52 ppm  -> doc x model CONFIRMED
+   y (doc mechanism): blade thickness +/-5 % between the +y and -y blades (roll-stiffness centre ~4.5 mm), e_y = 25 mm: -0.3718 ppm; doc formula 2*e*y*/w^2 predicts 62,083 ppm
+   y (guide twist): upper link rolled so its blades differ in height by 10 um over w, e_y = 25 mm: +68.10 ppm vs e*delta/(w*h) 69.44 ppm
+   -> MET-09 (5.7 ppm at e = 25 mm) needs twist <= 0.84 um; dosing (0.3 mg at 10 g, e = 5 mm) <= 22 um
+   roll stiffness of the guide (pure M_x on the receptor): 55,854 N*m/rad vs doc 1093 (S-bending only); roll at 520 g x 25 mm 2.3 urad (doc 120)
+
+3d. Lever first bending mode (Al 6.35 x 25 mm plate, -25..+165 mm, pinned at the fulcrum)
+   (the plate stops at -25 mm, so the counterweight is lumped at the load-side end; coil + 5 g bracket ASSUMED)
+   modes: rigid 0.1 Hz, first bending 1294 Hz, second 4157 Hz; first-bending shape at coil/vane 0.815 (same sign = nearly collocated)
+
+   guide blades 0.05 mm instead of 0.10: roll stiffness still 27,524 N*m/rad; K_tot full 66.1 -> 48.2 mN*m/rad; zero error per 100 nm 0.42 -> 0.31 mg
+
+4. Servo loop [LOOP]: own frequency-domain code from the stated plant (2-DOF) and controller
+   f_c target 25 Hz -> Kp 335 N/m at the vane (doc 335)
+   empty/slit   f_c  25.0 Hz, PM  46.1 deg, upper GM 14.7 dB @ 98 Hz, 44.2 dB @ 914 Hz; |S|max 1.51
+                -180 deg crossings with |L| > 1 (conditional stability; gain may DROP by): 89.4 dB @ 1.07 Hz, 22.1 dB @ 4.27 Hz
+   full/slit    f_c  24.2 Hz, PM  46.2 deg, upper GM 15.1 dB @ 98 Hz, 44.3 dB @ 909 Hz; |S|max 1.50
+                -180 deg crossings with |L| > 1 (conditional stability; gain may DROP by): 88.1 dB @ 1.11 Hz, 21.8 dB @ 4.27 Hz
+   empty/solid  f_c  24.5 Hz, PM  58.9 deg, upper GM 15.3 dB @ 102 Hz, 47.3 dB @ 913 Hz; |S|max 1.40
+                -180 deg crossings with |L| > 1 (conditional stability; gain may DROP by): none
+   analog vs digital PM 47.4 / 46.1 deg -> delay cost 1.3 deg (doc 1.3); pure-delay check 360*f_c*tau = 1.35 deg
+   loop gain peak near the coil-bracket mode -44.2 dB (doc -44)
+   closed-loop poles (Pade-6 delay): max real part -14.74 1/s -> STABLE; slowest: 2.35 Hz (zeta 1.00), 34.68 Hz (zeta 0.91)
+
+5. Readout settling [SIM]: linear loop T_d = F_coil/F_load (exact delay) x ADS sinc4 @1200 SPS x profile
+   filter           latency s 10 g step s  doc s   520 g, 0.2 s ramp, from landing s
+   sinc^2   50 ms     0.050        0.53   0.53                                0.72
+   sinc^2  100 ms     0.100        0.59   0.59                                0.78
+   sinc^3  200 ms     0.300        0.84   0.84                                1.04
+   sinc^3  330 ms     0.495        1.14   1.14                                1.34
+   sinc^3  500 ms     0.750        1.57   1.57                                1.76
+   sinc^4  330 ms     0.660        1.36   1.36                                1.56
+   ramp lag (low-frequency group delay) of loop + ADS + dispensing sinc^2 100 ms: 102.1 ms
+   ramp lag (low-frequency group delay) of loop + ADS + settling sinc^3 330 ms: 491.8 ms
+   ... of which the loop itself: 0.46 ms
+
+6. Measurand electronics [DS]
+   ADC1 gain 1 sinc4    2.5 SPS: 0.080 uVrms (Table 8-1) / sqrt(0.60 Hz) = 0.1033 uV/rtHz
+   ADC1 gain 1 sinc4     20 SPS: 0.229 uVrms (Table 8-1) / sqrt(4.79 Hz) = 0.1046 uV/rtHz
+   ADC1 gain 1 sinc4    400 SPS: 0.995 uVrms (Table 8-1) / sqrt(95.87 Hz) = 0.1016 uV/rtHz
+   ADC1 gain 1 sinc4   1200 SPS: 1.743 uVrms (Table 8-1) / sqrt(287.62 Hz) = 0.1028 uV/rtHz
+   -> white 0.10 uV/rtHz down to the 2.5 SPS bandwidth; at the coil with Kf 33.31 N/A: 0.0340 mg/Hz⁰⋅⁵ (doc 0.034)
+   INL 3 ppm FSR typ (15 uV) shaped as a bow (even) over +/-2.5 V: worst deviation from the 0..FS chord 1.5 uV = 0.9 ppm of span (doc 9.6)
+   INL 3 ppm FSR typ (15 uV) shaped as a S (odd)    over +/-2.5 V: worst deviation from the 0..FS chord 3.7 uV = 2.3 ppm of span (doc 9.6)
+   -> the doc's 9.6 / 38 ppm (typ / max) treats the whole FSR INL as if it sat inside the 31 % sub-range; it is an
+      upper bound. The real figure depends on the INL shape (Fig. 7-21); rig-measure it (OI-34).
+   gain drift ADC1 0.5 typ / 4 max ppm/K (EC table); LTC6655B 2 ppm/K max; LS8: 30 ppm hysteresis (-40..85 C),
+   20 ppm/kHr; MS8: 60 ppm/kHr. Electronics span TC: 0.5 + 2 + 0.05 = 2.55 ppm/K (doc's mix of typ ADC and max ref);
+   all-max 6.2 ppm/K. IRM-20 hold-up 8 ms at 115 Vac full load, IRM-30 12 ms [DS].
+
+7. Filter arithmetic (cascaded moving averages, window T, order k)
+   sinc^2 x 100 ms: group delay kT/2 = 0.100 s, full settling kT = 0.20 s, ENBW 3.333 Hz (closed form 3.333); ADS noise alone 0.0621 mg
+   sinc^3 x 330 ms: group delay kT/2 = 0.495 s, full settling kT = 0.99 s, ENBW 0.833 Hz (closed form 0.833); ADS noise alone 0.0310 mg
+
+8. Falling stream [MOM]: reading = pan mass + impact momentum flux / g; dispensing filter + loop applied
+   coarse   788.4 mg/s, fall 90 ms, in flight  71.21 mg | steady flow: raw lag -0.000 mg, filtered lag +80.52 mg | after stop: raw over-read +71.21 mg for 90 ms, filtered peak +26.62 mg, within 0.5 mg after 0.30 s
+   medium    38.9 mg/s, fall 90 ms, in flight   3.51 mg | steady flow: raw lag -0.000 mg, filtered lag +3.97 mg | after stop: raw over-read +3.51 mg for 90 ms, filtered peak +1.31 mg, within 0.5 mg after 0.23 s
+   fine       2.5 mg/s, fall 90 ms, in flight   0.23 mg | steady flow: raw lag -0.000 mg, filtered lag +0.26 mg | after stop: raw over-read +0.23 mg for 90 ms, filtered peak +0.08 mg, within 0.5 mg after 0.00 s
+   -> steady-state claim holds for the raw force; the filtered reading lags by flow x ~0.10 s (same size as the
+      in-flight mass for coarse), and after a stop the raw reading over-reads by the in-flight mass for t_f.
+
+9. Crash / stop [IMPACT]: lever at the coil radius (M_tot, K_L), stop at 0.45 mm, static load stays on the stop
+   firmware freeze + 10 g, hard cut                          : arrival  61.2 mm/s at the coil (4.08 mm/s pan); stiff-stop peak  8.83 kg-eq
+   firmware freeze + 10 g, RC soft-off 0.5 s                 : arrival  15.2 mm/s at the coil (1.02 mm/s pan); stiff-stop peak  2.15 kg-eq
+   mains loss at full load (rail collapses ~8 ms: hard cut)  : arrival  72.3 mm/s at the coil (4.82 mm/s pan); stiff-stop peak 10.38 kg-eq
+   doc requirement k <= (F_allow/v)^2/m ignores the static load (0.53 kg-eq) that stays on the stop:
+   hard cut  with the doc's k_stop    2083 N/m, zeta 0.1: peak 1.48 kg-eq (target <= 1.00)
+   hard cut  with the doc's k_stop    2083 N/m, zeta 0.3: peak 1.24 kg-eq (target <= 1.00)
+   soft-off  with the doc's k_stop   33240 N/m, zeta 0.1: peak 0.95 kg-eq (target <= 1.00)
+   soft-off  with the doc's k_stop   33240 N/m, zeta 0.3: peak 0.87 kg-eq (target <= 1.00)
+   corrected requirement, power-loss hard cut  zeta 0.1: k_stop <=      181 N/m for <= 1 kg-eq
+   corrected requirement, power-loss hard cut  zeta 0.3: k_stop <=      667 N/m for <= 1 kg-eq
+   corrected requirement, power-loss hard cut  zeta 0.5: k_stop <=      888 N/m for <= 1 kg-eq
+   corrected requirement, soft-off 0.5 s       zeta 0.1: k_stop <=    37110 N/m for <= 1 kg-eq
+   corrected requirement, soft-off 0.5 s       zeta 0.3: k_stop <=    44681 N/m for <= 1 kg-eq
+   corrected requirement, soft-off 0.5 s       zeta 0.5: k_stop <=    30705 N/m for <= 1 kg-eq
+   soft-off time constant  0.05 s -> arrival  31.0 mm/s at the coil (v ~ tau^-1/3)
+   soft-off time constant  0.50 s -> arrival  15.2 mm/s at the coil (v ~ tau^-1/3)
+   soft-off time constant  5.00 s -> arrival  10.3 mm/s at the coil (v ~ tau^-1/3)
+
+10. Magnet temperature [HEAT]
+   slowest mode 4h^2/(pi^2 a), one face            19.0 s -> lag error  3.5 ppm at 2 K/h (doc 19 s, 3.5 ppm)
+   mean-temperature lag h^2/(3a), one face         15.6 s -> lag error  2.9 ppm at 2 K/h (doc 19 s, 3.5 ppm)
+   mean lag, heat through both faces h^2/(12a)      3.9 s -> lag error  0.7 ppm at 2 K/h (doc 19 s, 3.5 ppm)
+   one face + 50 um epoxy bond line                24.8 s -> lag error  4.6 ppm at 2 K/h (doc 19 s, 3.5 ppm)
+   magnet heat capacity 29 J/K; bond line 0.32 K/W. TMP117: LSB 7.8 mK, repeatability +/-1 LSB,
+   cycling +/-2 LSB [DS] vs the ~6 mK tracking the doc needs.
+   in-situ alpha, 2 adjustments 5 K apart: repeatability only (check-mass value cancels in the difference) u = sqrt2 x 1.58 ppm / 5 K = 0.45 ppm/K = 0.13 % (doc 0.14 %)
+   alpha curvature: a single learned alpha stays within 0.6 % across +/-7.5 K only if |d alpha/dT| <= 0.27 ppm/K^2. The vendor gives one 20-150 C secant (-350 ppm/K); curvature unknown.
+   if |d alpha/dT| = 0.5 ppm/K^2: local alpha off by 3.7 ppm/K at the range ends -> 1.9 ppm (1.0 mg at 520 g) per 0.5 K auto-adjust interval (MET-06 budget 1 ppm)
+   if |d alpha/dT| = 2.0 ppm/K^2: local alpha off by 15.0 ppm/K at the range ends -> 7.5 ppm (3.9 mg at 520 g) per 0.5 K auto-adjust interval (MET-06 budget 1 ppm)
+
+11. Reluctance force 1/2 I^2 dL/dz (force winding A+B, linear drive) vs MET-04
+   I_FS 10.42 mA, dL/dz -0.923 H/m -> -50.1 uN = 144 ppm of FS (doc 144); quadratic -> end-point bow 36 ppm FS = 18.8 mg at 260 g
+   MET-04 allows +/-2 mg (3.85 ppm FS): the bow is 9x the whole tolerance; even at 30 % of the inductance estimate it is 5.6 mg.
+   constant power (heater hairpin, zero net turns) does not change it; the M3 PWM-DAC fallback only linearises the
+   measurand, not the force. To leave <= 0.5 mg after a 3-point adjustment the coefficient must be stable to 2.7 % (null height, temperature).
+   other MET-04 terms from the docs: theta0 0.36 mg at 0.5 mrad, lever bending 0.08 mg, ADC INL ~0.9-2.3 ppm typ (section 6) -> the reluctance term dominates by ~10x.
+
+12. Coil dipole
+   N*I at FS 6.08 A-turn, m 6.21 mA*m^2, torque in 20 uT 124 nN*m = 2.39 ppm of the FS torque (doc 2.39); vertical field gives no torque; a uniform
+   horizontal field adds no net axial force (cos(phi) term integrates to zero) -> doc bound is right, and it is an
+   unshielded upper bound.
+
+13. Trades and smaller items
+   r = 15: F_max 0.416 N, Km 3.13 (A+B): constant power P0 ~ 17.7 mW (TC16 min Br 34.2 mW)
+   r = 15: F_max 0.416 N, Km 2.83 (fill 0.45): constant power P0 ~ 21.6 mW (TC16 min Br 41.8 mW)
+   r = 20: F_max 0.312 N, Km 3.13 (A+B): constant power P0 ~  9.9 mW (TC16 min Br 19.2 mW)
+   r = 20: F_max 0.312 N, Km 2.83 (fill 0.45): constant power P0 ~ 12.2 mW (TC16 min Br 23.5 mW)
+   (doc zero error per 100 nm: 0.42 mg at r = 15, 0.33 mg at r = 20; both favour r = 20 if the lever fits)
+   option U zero drift: 2 % FS trim x 336 ppm/K = 3.49 mg/K (doc: '~0 for U'); 60 s at 2 K/h -> 0.116 mg
+   option U zero drift: 2 % FS trim x 400 ppm/K = 4.16 mg/K (doc: '~0 for U'); 60 s at 2 K/h -> 0.139 mg
+   check mass 200 g: span u 1.75 ppm -> 0.91 mg at Max (doc 1.7 ppm, 0.91 mg)
+   overload 1 kg on the stop: fulcrum blade bending 7.7 MPa + axial 14.1 MPa vs 1300 MPa -> factor 60 (doc 60)
+   Kf(x) curvature from the doc's table at +/-0.20 mm: -0.0610 /mm^2 (doc uses -0.0877 from a +/-0.05 mm finite difference)
+   Kf(x) curvature from the doc's table at +/-0.45 mm: -0.0617 /mm^2 (doc uses -0.0877 from a +/-0.05 mm finite difference)
+   Kf(x) curvature from the doc's table at +/-0.05 mm: -0.0800 /mm^2 (doc uses -0.0877 from a +/-0.05 mm finite difference)
+
+Sanity checks
+   - F_FS = 520 g x 1.02 x g / 15 = 0.34676 N. PASS
+   - Chain model reproduces E*I/L at zero tension. PASS
+   - Square-packing fill = pi/4 (d/OD)^2 by construction. PASS
+   - Closed loop stable with the stated controller (all poles in the left half plane). PASS
+   - FFT step response of T_d reaches 1 (integral action): 1.00000000. PASS
+   - Frame model vertical equilibrium: ground reactions sum to 1.000000000 N for a 1 N load. PASS

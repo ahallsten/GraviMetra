@@ -273,3 +273,35 @@ Format: ID · date · decision · status · alternatives considered · evidence.
   - **12 panels exceed the X2D bed:** split prints or sheet metal is a user choice.
 
   · **PROPOSED (Gate B)** · evidence: `mech/packaging/packaging_study.out.txt`; views in `docs/phase2/img/packaging_*.svg`.
+- **D-081** 2026-11-22 · Disposition of the independent Phase 2 review (`docs/phase2/research/PHASE2_REVIEW.md`: 1 blocker, 5 major, 6 minor, 4 nits). The architecture, Km at r = 15, loop margins and settling times re-check.
+  - **F-01 (blocker), coil fit: accepted.**
+    - Specify single-build AWG 37 polyurethane wire; layer winding with a synchronized traverse is mandatory.
+    - Wind a 4-in-hand test section, measure the fill, then set N (expect ~213–255 turns per wire; Km 2.7–2.95; P0 20–24 mW).
+    - Budget bobbin insulation in the gap stack.
+    - The shunt value and driver headroom follow N: 150 Ω runs out of 5 V compliance at ~17 mA, so expect ~100–120 Ω.
+    - Supersedes D-065's fixed 292 turns. The error budget holds (1.01 mg at 520 g with P0 30 mW).
+  - **F-02 (major), y corner-load mechanism: accepted.**
+    - A 3-D frame model shows the y error comes from **guide twist**, ΔW/W = e·δ/(w·h), not from blade-stiffness asymmetry. The coupling-lateral y adjuster in EMFC_MECHANICS §6 does nothing.
+    - Replace it with a **twist adjuster**: ≤ 0.84 µm for MET-09, ≤ 22 µm for dosing. ERROR_BUDGET's conclusion (y must be adjusted even for dosing) stands, but its 125 mg figure came from the wrong model.
+    - Guide blades may go from 0.10 to 0.05 mm: the zero error per 100 nm falls from 0.42 to 0.31 mg.
+  - **F-03 (major), mains-off with a load on the pan: accepted, merged into OI-40/D-077.**
+    - The IRM-20 holds up only 8 ms at full load (12 ms for the IRM-30).
+    - The stop-stiffness formula left out the static load on the stop. Corrected hard-cut requirement: ≤ 180 / 670 / 890 N/m at ζ 0.1 / 0.3 / 0.5. Stops that soft conflict with the receptor stops set 20 µm beyond them.
+    - This strengthens option (a): ≥ 0.6 s of hold-up (~25 mJ) for the coil drive and soft-off ramp.
+  - **F-04 (major), reluctance bow: accepted.**
+    - A 36 ppm FS bow (18.8 mg at 260 g) dominates linearity before adjustment. The 9-point adjust removes it (in the error-budget Monte Carlo).
+    - Its coefficient must stay stable to ≤ 2.7 % between linearity adjustments; the budget assumes 0.6 % over ±7.5 K.
+    - The PWM-DAC fallback does not fix it.
+    - New rig check: the quadratic coefficient against temperature and over time.
+  - **F-05 (major), α curvature: accepted.** It is already covered by the quadratic in-situ model and local slope learning (D-072), and α(T) is measured on the rig (OI-02). TC magnet stays the fallback.
+  - **F-06 (major), sensor lag depends on the heat path: accepted.** The lag runs 3.9–24.8 s depending on the bond line. The budget carries 9 s and 19 s cases, and τ is measured on the rig.
+  - **Minor findings:**
+    - **F-07:** the dosing planner must model the dispensing filter's lag. Flow × 0.10 s ≈ 80 mg for the coarse stage, plus a +27 mg filtered transient after a stop that settles in 0.3 s. This refines D-068.
+    - **F-08:** the ADC INL in ppm of span was over-converted. The error budget's Monte Carlo works on the full-range shape, so its numbers stand.
+    - **F-09:** the board and magnet coefficients are collinear in a garage. This is handled by the B4 heat test (D-072); the LTC6655 package is MS8 (D-075).
+    - **F-10:** the 25 kHz heater drive couples capacitively into the force winding → OI-47.
+    - **F-11:** option U zero drift is 3.5–4.2 mg/K before compensation. Tared each throw; D-051 stands.
+    - **F-12:** the loop is conditionally stable (22 dB gain-reduction margin at 4.27 Hz). Commissioning must not start the loop at reduced gain; ramp the gain up in ACQUIRE, or add the low-frequency margin to the tuning rules.
+  - **Nits** (Kf curvature −0.061 vs −0.088 /mm², stale numbers after D-065, NEMA wire diameter, ADS1263 PGA mode) are fixed when the documents are next revised. Using −0.061 /mm² *reduces* the coil-position tempco in the error budget, so its figures are conservative.
+
+  · **PROPOSED (Gate B)**.
