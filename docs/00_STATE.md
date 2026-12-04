@@ -1,6 +1,6 @@
 # 00 — State (read this first every session)
 
-**Updated:** 2026-11-22 · **Phase:** 2 (architecture). Config S kickoff, EMFC mechanics, magnet/coil, servo/measurand and the error budget done; power budget and Gate B package next · **Branch:** `phase2-architecture` (pushed; from `v2-restructure`).
+**Updated:** 2026-12-04 · **Phase:** 2 complete. **Waiting at Gate B** (`docs/phase2/GATE_B.md`, 5 decisions) · **Branch:** `phase2-architecture` (pushed; not yet merged to `main`).
 
 ## Done
 - Phase 0: Altium audit, used-scale search, scale protocols, BOM audit (`docs/phase0/`, `docs/SCALE_SUPPORT_research.md`). All 15 answers in (D-010..D-024).
@@ -33,25 +33,24 @@
   - r = 15 stays with the light hinge set.
   - New Gate B decisions: auto-adjust policy vs `CALIBRATION.md` (OI-37) and MET-06 wording (OI-38).
 
+## Done since the error budget (2026-11-22 .. 12-04, background agents, all integrated and committed)
+- Sourcing D-075, power budget D-076, mains-loss gap D-077, display timing D-078, environment inputs D-079, packaging D-080, independent review D-081 (F-01 coil fit, F-02 y corner = guide twist), coil build plan and printable jig D-082.
+
 ## In progress
-- Background agents (2026-11-22, interrupted twice by the usage limit; partial files are uncommitted in the working tree):
-  - Power budget OI-09: `analysis/power_budget.py`, `docs/phase2/POWER_BUDGET.md`.
-  - Coil winding jig: `mech/coil_winder/`, `analysis/coil_winding.py`, `docs/phase2/COIL_WINDING.md`.
-  - Independent review: `docs/phase2/research/PHASE2_REVIEW.md`.
-  - Gate B sourcing (OI-03/28/29): `docs/phase2/research/GATE_B_SOURCING.md`.
-  - Not yet resumed: packaging study (`mech/packaging/`, OI-08), display timing (`docs/phase2/DISPLAY_TIMING.md`, OI-12), environment inputs (`docs/phase2/research/ENV_INPUTS.md`).
+- Nothing half-done. **Gate B is open**, with 5 user decisions in `docs/phase2/GATE_B.md`.
 - Waiting on the user for:
   - **Powder measurements (OI-23). The user asked to be reminded of this at the end of every session.**
   - Buy 1095 shim stock (D-054, OI-26).
-  - Optional: TC SmCo quote (OI-27, now a fallback).
-  - Later, before B3 layout: DMM check of the shield's 74HC245 pins (OI-21, deferred by D-056).
+  - Reserve 4 × STM32G491VET6 at JLC (17 left on 2026-11-22).
+  - Shield checks (OI-21): DMM of the 245 pins, pin currents, 3.3 V regulator, DIR/RD, touch variant.
+  - Optional: TC SmCo quote (OI-27).
 
 ## Next 3 actions
-1. Integrate the agents' results as they land (power budget → error budget §8 warm-up numbers; review findings → fix or log; sourcing → OI-03/28/29), then resume the packaging, display and environment agents.
-2. **Gate B package:** one-screen summary, ≤ 5 decisions (auto-adjust policy OI-37, MET-06 wording OI-38, B2/B3 merge OI-08, plus the D-050..D-074 PROPOSED set), and the CLAUDE.md invariant update (ADS1263, digital loop).
-3. Tell the user `/effort xhigh` after Gate B.
+1. Record the user's Gate B answers. Update CLAUDE.md invariants and `CALIBRATION.md` if approved. Open a PR `phase2-architecture` → `main`.
+2. Phase 3 plan: Config S dispenser first (OI-17 balance choice), then the EMFC rig (jig build, test coil, pot, flexures).
+3. Effort: **xhigh**.
 
-## Effort needed next: **xhigh** (the max-effort studies are done).
+## Effort needed next: **xhigh**.
 
 ## Where things live
 - Home repo: `github.com/ahallsten/GraviMetra`. Keep the working copy outside OneDrive (OneDrive corrupted the old copy's git metadata). `gh` is at `C:\Program Files\GitHub CLI\gh.exe` (not on the bash PATH).
