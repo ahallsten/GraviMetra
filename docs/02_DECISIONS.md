@@ -250,3 +250,26 @@ Format: ID · date · decision · status · alternatives considered · evidence.
   - **Not balance errors:** buoyancy on powder (−6 ppm per +1 % air density) and powder moisture uptake (0.04–0.7 mg per 60 s at 10 g after equilibration; up to 11 mg after a fresh humidity step) are real effects on the charge, not on the balance.
 
   · **PROPOSED (Gate B)** · evidence: `analysis/env_inputs.out.txt` (7 checks pass).
+- **D-080** 2026-11-22 · Packaging study (`docs/phase2/PACKAGING_STUDY.md`, `mech/packaging/`).
+  - **Both configurations fit 450 × 350 mm**, with cords and plugs outside the footprint (ASSUMED). Height to the hopper lid is 343 mm (Config E).
+  - **Layout:**
+    - open-bottom scale bay at the front-left, with the cell standing on the bench on its own feet;
+    - right column: display, E-stop and ARM at the front, B1 and B2 in a vented hot corner at the rear;
+    - trickler drive and hopper at the rear centre, on elastomer isolators;
+    - B4 in an aluminium box at the rear left;
+    - lever along x, with the pot at the left wall, 160 mm from the pan.
+  - **Thermal separation package:** foam-lined cell compartment, vented side and rear gaps, nothing that dissipates inside the draft shield, a fixed display backlight, sealed slots and an inner pan shield.
+    - 1.6 % of the heat reaches the cell compartment (0.09 W of 5.7 W while dosing).
+    - Its warm-up ramp at 60 min is 0.07 K/h, against the ≤ 2 K/h the error budget needs.
+    - The coefficients are rough (±×2).
+  - **OI-08: keep B3 separate (D-042 stands).** Merging B2 behind the display adds 300–380 mm of motor and B2–B4 cable past the bay and +2.2 K in the display compartment, with no benefit at the cell. The ribbon is 384 mm, ground-interleaved and series-terminated.
+  - **Config S: the A&D FX-i/FZ-i fits in the same bay,** flush at the front, with one shared pan position at (200, 173.5) mm.
+    - The tube carrier needs ≥ 60 mm of vertical travel and index pins for each balance model.
+    - The A&D breeze break serves as the draft shield, with a printed port plate for the tubes.
+    - The RS-232 cable needs a 90° DE-9 hood at the balance end.
+  - **Check-mass lift** goes on the chassis outside the cell compartment; its fork passes through a sealed slot.
+  - **Optical sensor** sits beside the pot on a lateral vane arm, with its bracket referenced to the pot (matches ERROR_BUDGET §10 #3).
+  - **Panel parts (CANDIDATE):** Schurter DD11 inlet, IDEC XW1E Ø40 E-stop, right-column front recessed 35 mm.
+  - **12 panels exceed the X2D bed:** split prints or sheet metal is a user choice.
+
+  · **PROPOSED (Gate B)** · evidence: `mech/packaging/packaging_study.out.txt`; views in `docs/phase2/img/packaging_*.svg`.

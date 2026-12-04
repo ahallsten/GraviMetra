@@ -20,7 +20,7 @@ For new parts, add a row with the manufacturer URL and revision instead of commi
 | TPD2EUSB30 / USB4105 | USB ESD / USB-C receptacle | TPD2EUSB30_Datasheet.pdf, GCT_USB4105_USB-C_Receptacle.pdf | — | Aug 2026 copy |
 | TSAL6200 | IR emitter (optical sensor) | Vishay_TSAL6200_Datasheet.pdf | — | Aug 2026 copy |
 | Susumu resistor networks | Matched resistors | Susumu_Precision_Resistor_Networks_Catalog.pdf | — | Aug 2026 copy |
-| A&D FZ-i / FX-i manual | Config S tier-1 driver (frame, commands, RS-232 pinout, function table) | not committed (linked) | https://aandd.jp/products/manual/balances/fz_fx-i.pdf | fetched + text-extracted 2026-11-21 |
+| A&D FZ-i / FX-i manual | Config S tier-1 driver (frame, commands, RS-232 pinout, function table); outline §20–21, p. 75 drawing (packaging) | not committed (linked) | https://aandd.jp/products/manual/balances/fz_fx-i.pdf | fetched + text-extracted 2026-11-21 |
 | STM32G491 pin/AF data | Pin budget | derived: `analysis/data/stm32g491_pins.json` | DS13122 Rev 4 (local copy) | extracted 2026-11-21 |
 | Arnold Recoma (SmCo5 / Sm2Co17) summary + grade sheets | Magnet grade (Recoma 28 used) | not committed (linked) | https://www.arnoldmagnetics.com/wp-content/uploads/2017/10/Recoma-Combined-160301.pdf | fetched + text-extracted 2026-11-22; summary Rev. 160205a |
 | Arnold Recoma Stab (temperature-compensated SmCo) | TC grade option (D-059) | not committed (linked) | https://www.arnoldmagnetics.com/wp-content/uploads/2020/02/Recoma-stab-23.01.2020.pdf | fetched 2026-11-22; table columns realigned by (BH)max check |
@@ -49,6 +49,10 @@ For new parts, add a row with the manufacturer URL and revision instead of commi
 | LVGL v9.6.0 | HMI library | — | https://github.com/lvgl/lvgl/tree/v9.6.0 | released 2026-09-16; lv_conf_template.h, requirements |
 | MCUFRIEND_kbv touch calibration sketch | Touch pin variants | — | https://github.com/prenticedavid/MCUFRIEND_kbv/blob/master/examples/TouchScreen_Calibr_native/TouchScreen_Calibr_native.ino | read 2026-11-22 |
 | ST AN2834 | ADC accuracy, I/O crosstalk (rule A14) | — | https://www.st.com/resource/en/application_note/cd00211314-how-to-optimize-the-adc-accuracy-in-the-stm32-mcus-stmicroelectronics.pdf | Rev 10 Oct 2024; seen via search summaries only |
+| Schurter DD11 | IEC C14 inlet with fuse and switch (CANDIDATE, D-080) | — | https://www.schurter.com/en/datasheet/DD11 | read 2026-11-22 |
+| IDEC XW1E-BV402M-R | E-stop, 2NC, Ø40 (CANDIDATE) | — | https://cdn.shopify.com/s/files/1/1381/0993/files/IDC-XW1E-BV402M-R.pdf (distributor copy; prefer idec.com) | read 2026-11-22 |
+| lcdwiki MAR3501 | 3.5" shield outline (generic, ASSUMED for the user's board) | — | https://pccomponents.com/datasheets/ARDUI-MAR3501.pdf | Rev 1.0 |
+| StepperOnline 17HS08-1004S drawing | Trickler motor envelope | — | https://www.omc-stepperonline.com/download/17HS08-1004S.pdf | drawing 2018-08-18 |
 | Sartorius WZB254-NC | Benchmark weigh cell | Sartorius_WZB254-NC_Benchmark_Datasheet.pdf | — | Aug 2026 copy |
 
 Every row needs re-verification against the current revision before it drives a design decision (CLAUDE.md rule).

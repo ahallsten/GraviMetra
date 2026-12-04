@@ -1,0 +1,170 @@
+PACKAGING STUDY - block model checks (mech/packaging/packaging_study.py)
+pan datum x 200.0 y 173.5; Config S carrier shift -44.5 mm; params: 136 entries (49 ASSUMED)
+
+CONFIG E (68 hardware blocks)
+  [PASS] footprint 450.0 x 350.0 mm within 450 x 350 (ENV-02; mains cord and USB/RS-232 cable plugs excluded)
+  [INFO] overall height 343 mm (hopper lid (Hall magnet)); no height requirement exists
+  [PASS] separate structures (scale / trickler / chassis) keep >= 2.0 mm: none closer
+  [PASS] electronics/lift blocks free of walls and each other: OK
+  [PASS] coarse outlet lip 40.0 mm above the pan floor (target 40, [SM] s16)
+  [PASS] tube OD bottoms clear the pan rim by 22.0 mm (pan lifts out under the outlets)
+  [PASS] outlets within 40 mm circle about the pan centre ([TRK] asks O30: stagger outlet heights in Phase 4 if needed)
+  Magnetic keep-out (pot centre at x 40, y 173.5, z 39.6):
+  [PASS] check-mass lift (chassis-mounted): 205 mm from the pot centre (>= 150)
+  [PASS] medium motor (17HS08): 171 mm from the pot centre (>= 150)
+  [PASS] coarse motor (17HS08): 199 mm from the pot centre (>= 150)
+  [PASS] fine motor (17HS08): 233 mm from the pot centre (>= 150)
+  [INFO] blocks within 100 mm of the pot -> non-magnetic (A4/316, brass, Al) fasteners and no steel: cell base (MIC-6), cell foot 1, cell terminal block, cell-compartment roof (foam sandwich), coil, left wall, lever (r = 15), magnet pot, optical sensor (beside pot)
+  [INFO] hopper-lid Hall magnet 325 mm from the pot
+  Heat sources: nearest distance (mm) to the pot centre / axis gap to the lever box / to the pan centre:
+    B1 mains box (IRM-30-12 + IRM-20-5)    pot   312  lever   135  pan   169
+    B2 controller                          pot   313  lever   125  pan   167
+    display + B3 stack                     pot   332  lever   120  pan   173
+    B4 EMFC module (Al box)                pot   106  lever   102  pan   173
+    check-mass lift (chassis-mounted)      pot   205  lever   103  pan   114
+    medium motor (17HS08)                  pot   171  lever   125  pan   130
+    coarse motor (17HS08)                  pot   199  lever   125  pan   128
+    fine motor (17HS08)                    pot   233  lever   125  pan   130
+  [PASS] chassis feet (carry trickler + electronics) to cell feet on the bench: 162 mm (>= 50)
+
+CONFIG S (54 hardware blocks)
+  [PASS] footprint 450.0 x 350.0 mm within 450 x 350 (ENV-02; mains cord and USB/RS-232 cable plugs excluded)
+  [INFO] overall height 298 mm (hopper lid (Hall magnet)); no height requirement exists
+  [PASS] separate structures (scale / trickler / chassis) keep >= 2.0 mm: none closer
+  [PASS] electronics/lift blocks free of walls and each other: OK
+  [PASS] coarse outlet lip 40.0 mm above the pan floor (target 40, [SM] s16)
+  [PASS] tube OD bottoms clear the pan rim by 22.0 mm (pan lifts out under the outlets)
+  [PASS] outlets within 40 mm circle about the pan centre ([TRK] asks O30: stagger outlet heights in Phase 4 if needed)
+  [PASS] tubes pass under the A&D breeze-break cap with 23.5 mm
+  [PASS] tube entry height inside the 83.5 mm plate opening ([AND] s21)
+  [PASS] A&D + breeze break inside the bay (rear at y 265.5 / body 267.5 < bay wall 274)
+  [FINDING] A&D rear-connector keep-out (straight DE-9 hood): collides with medium motor (17HS08) -> requirement: 90deg hood at the balance end
+  [PASS] A&D rear-connector keep-out (90deg DE-9 hood): clear
+  [PASS] carrier travel 60 mm covers the Config S drop of 44.5 mm (A&D pan 87.5 vs EMFC pan 132)
+
+CABLES (Manhattan x 1.25 + 50 mm)
+  [PASS] B2-B3 8080 ribbon (2x20, ground-interleaved): 384 mm (<= 500) series-terminated point-to-point: round trip <= WR phase/3 at 4.8 ns/m (WR >= 15 ns ASSUMED)
+  [INFO] B1-B2 12 V / 5 V harness: 71 mm 
+  [INFO] B2-B4 shielded cable (buffered loop analog, SPI, I2C, 6 V, PWR_FAIL): 444 mm route along the rear-wall floor channel, >= 40 mm from motor cables
+  [PASS] B4-cell (coil 4-wire + heater, sensor, TMP117): 132 mm (<= 200) photodiode currents to the TIAs: keep short (ASSUMED 200 mm)
+  [PASS] B2-motor medium (left): 348 mm (<= 500) TMC2209 motor lead (ASSUMED limit)
+  [PASS] B2-motor coarse: 291 mm (<= 500) 
+  [PASS] B2-motor fine (right): 235 mm (<= 500) 
+  [PASS] B2-check-mass lift (Config E): 228 mm (<= 500) 
+  [INFO] B2-front panel (E-stop NC loop, ARM): 311 mm 
+  [INFO] B2-hopper lid Hall sensor: 571 mm 
+  [INFO] ribbon round trip 3.7 ns vs WR phase 15 ns (ASSUMED, OI-12)
+  [INFO] OI-08 merged: B2 (behind display)-motor medium: 642 mm
+  [INFO] OI-08 merged: B2-B4: 828 mm
+  [INFO] OI-08 merged: B1-B2 harness: 321 mm
+  [INFO] OI-08 merged: B2-check-mass lift: 612 mm
+  [INFO] Config S: rear-panel DE-9 -> rear grommet -> A&D rear port: ~496 mm -> use a 0.5-1 m straight F-F cable with a 90deg hood at the balance end
+
+PRINTED PARTS vs X2D bed (256.0, 256.0, 260.0) (any orientation)
+  [SPLIT] left wall                                               4.0 x  350.0 x  222.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] rear wall                                             450.0 x    4.0 x  226.8 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] bay rear wall (tube slot)                             297.0 x    3.0 x  218.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] bay right wall                                          3.0 x  277.0 x  222.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] column inner wall (8 mm vented gap)                     3.0 x  311.0 x  222.8 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [fits ] column front panel                                    145.0 x    4.0 x  222.8
+  [SPLIT] column right side                                       4.0 x  307.0 x  222.8 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] column top cover                                      145.0 x  315.0 x    4.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] bay roof                                              305.0 x  277.0 x    4.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] cell-compartment roof (foam sandwich)                 297.0 x  270.0 x    4.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] draft-shield left wall                                  4.0 x  270.0 x  101.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [SPLIT] cell-compartment front panel                          297.0 x    3.0 x  117.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+  [fits ] upper-left front panel                                110.0 x    3.0 x  101.0
+  [fits ] trickler frame plate                                    8.0 x   63.0 x  211.8
+  [fits ] tube carrier (bearings + throats)                     130.0 x   53.0 x   40.0
+  [fits ] medium tube O16                                        42.0 x  169.5 x   16.0
+  [fits ] coarse tube O22                                        22.0 x  181.5 x   22.0
+  [fits ] fine tube O13                                          39.0 x  166.5 x   13.0
+  [fits ] hopper (>= 978 cm3, lift-off)                         150.0 x   63.0 x  135.0
+  [fits ] hopper lid (Hall magnet)                              150.0 x   63.0 x    8.0
+  [SPLIT] Config S front plate (A&D display opening)            297.0 x    3.0 x  218.0 -> 2 pieces (lap/dovetail joint, or SendCutSend sheet)
+
+VIBRATION: stepper full-step excitation (trickler_sizing s3/s5 speed bands)
+  stage       motor rpm    full-step Hz
+  coarse     39 -   272     131 -   908
+  medium     12 -    86      41 -   286
+  fine        3 -    23      11 -    78
+  Servo crossover 25 Hz (D-063); readout sinc2 x 100 ms nulls at 10 Hz multiples, sinc3 x 0.33 s at 3 Hz (D-068).
+  The fine stage (10-80 Hz) sits in the isolators' resonance band (ASSUMED 20-40 Hz): final reads are motors-off
+  (DSP-07); the coarse stage (130-900 Hz) is well isolated. Measure on the rig (OI-32).
+
+CHECKS ALL PASS
+
+CAD Config E: 68 solids
+  solid cross-check: 42 close pairs examined with build123d booleans
+    bay rear wall (tube slot) <-> medium tube O16: 612 mm3 overlap -> by design (slot/hole/isolator)
+    bay rear wall (tube slot) <-> coarse tube O22: 1140 mm3 overlap -> by design (slot/hole/isolator)
+    bay rear wall (tube slot) <-> fine tube O13: 404 mm3 overlap -> by design (slot/hole/isolator)
+    cell-compartment roof (foam sandwich) <-> pan stem: 452 mm3 overlap -> by design (slot/hole/isolator)
+  [PASS] no unintended solid interference between separate structures
+  exported exports/packaging_study.step
+CAD Config S: 55 solids
+  solid cross-check: 39 close pairs examined with build123d booleans
+    bay rear wall (tube slot) <-> medium tube O16: 612 mm3 overlap -> by design (slot/hole/isolator)
+    bay rear wall (tube slot) <-> coarse tube O22: 1140 mm3 overlap -> by design (slot/hole/isolator)
+    bay rear wall (tube slot) <-> fine tube O13: 404 mm3 overlap -> by design (slot/hole/isolator)
+    A&D breeze break (rear plate -> printed port plate) <-> medium tube O16: 17538 mm3 overlap -> by design (slot/hole/isolator)
+    A&D breeze break (rear plate -> printed port plate) <-> coarse tube O22: 34972 mm3 overlap -> by design (slot/hole/isolator)
+    A&D breeze break (rear plate -> printed port plate) <-> fine tube O13: 11578 mm3 overlap -> by design (slot/hole/isolator)
+  [PASS] no unintended solid interference between separate structures
+  exported exports/packaging_study_configS.step
+
+THERMAL NETWORK (Config E; heat map [PWR] option C; coefficients ASSUMED, ~x2)
+  U plain wall 2.41 W/m2K, U with 10 mm foam 1.43 W/m2K
+  total heat: idle 3.15 W, dosing 30 s average 5.65 W, peak 6.35 W
+
+  V1  zoned, plain walls, closed side gap, B2 rear
+    idle     rise CELL  0.32 K, DS  0.29 K, RCF  2.89, HOT  2.08, TRK  0.16, B4Z  1.34 | heat into the cell compartment 0.151 W =  4.8 % of 3.15 W | DS wall spread  501 mK -> air ~48.0 mm/s
+    dose_avg rise CELL  0.71 K, DS  0.77 K, RCF  2.99, HOT  3.09, TRK  2.42, B4Z  1.75 | heat into the cell compartment 0.295 W =  5.2 % of 5.66 W | DS wall spread 1166 mK -> air ~73.3 mm/s
+    warm-up (idle from cold): CELL at 60 min 0.15 K of 0.32 K; ramp at 60 min 0.14 K/h (limit 2.0 K/h [EB]) -> PASS
+    1 h dosing session after warm-up: CELL + 236 mK, ramp at 30 min 0.26 K/h -> PASS (MET-07 dosing trigger 2 K)
+
+  V1A same as V1, B2 merged behind the display (OI-08 merge)
+    idle     rise CELL  0.32 K, DS  0.29 K, RCF  4.48, HOT  1.34, TRK  0.16, B4Z  1.34 | heat into the cell compartment 0.150 W =  4.8 % of 3.15 W | DS wall spread  498 mK -> air ~47.9 mm/s
+    dose_avg rise CELL  0.70 K, DS  0.77 K, RCF  5.25, HOT  2.03, TRK  2.42, B4Z  1.75 | heat into the cell compartment 0.294 W =  5.2 % of 5.66 W | DS wall spread 1166 mK -> air ~73.3 mm/s
+    warm-up (idle from cold): CELL at 60 min 0.15 K of 0.32 K; ramp at 60 min 0.14 K/h (limit 2.0 K/h [EB]) -> PASS
+    1 h dosing session after warm-up: CELL + 236 mK, ramp at 30 min 0.26 K/h -> PASS (MET-07 dosing trigger 2 K)
+
+  V2  foam-lined cell compartment + vented side gap, B2 rear
+    idle     rise CELL  0.27 K, DS  0.20 K, RCF  2.84, HOT  2.04, TRK  0.12, B4Z  1.42 | heat into the cell compartment 0.091 W =  2.9 % of 3.15 W | DS wall spread  282 mK -> air ~36.1 mm/s
+    dose_avg rise CELL  0.59 K, DS  0.62 K, RCF  2.91, HOT  3.01, TRK  2.43, B4Z  1.83 | heat into the cell compartment 0.166 W =  2.9 % of 5.66 W | DS wall spread 1169 mK -> air ~73.4 mm/s
+    warm-up (idle from cold): CELL at 60 min 0.10 K of 0.27 K; ramp at 60 min 0.10 K/h (limit 2.0 K/h [EB]) -> PASS
+    1 h dosing session after warm-up: CELL + 164 mK, ramp at 30 min 0.18 K/h -> PASS (MET-07 dosing trigger 2 K)
+
+  V2A same as V2, B2 merged behind the display
+    idle     rise CELL  0.27 K, DS  0.20 K, RCF  4.44, HOT  1.29, TRK  0.12, B4Z  1.42 | heat into the cell compartment 0.091 W =  2.9 % of 3.15 W | DS wall spread  281 mK -> air ~35.9 mm/s
+    dose_avg rise CELL  0.59 K, DS  0.62 K, RCF  5.18, HOT  1.95, TRK  2.43, B4Z  1.83 | heat into the cell compartment 0.166 W =  2.9 % of 5.66 W | DS wall spread 1169 mK -> air ~73.4 mm/s
+    warm-up (idle from cold): CELL at 60 min 0.10 K of 0.27 K; ramp at 60 min 0.10 K/h (limit 2.0 K/h [EB]) -> PASS
+    1 h dosing session after warm-up: CELL + 164 mK, ramp at 30 min 0.18 K/h -> PASS (MET-07 dosing trigger 2 K)
+
+  V3  RECOMMENDED: V2 + vented rear gap + foam on the draft-shield rear wall and on the column side of the side gap, B2 rear
+    idle     rise CELL  0.18 K, DS  0.14 K, RCF  2.90, HOT  2.08, TRK  0.11, B4Z  1.31 | heat into the cell compartment 0.055 W =  1.7 % of 3.15 W | DS wall spread  198 mK -> air ~30.2 mm/s
+    dose_avg rise CELL  0.31 K, DS  0.28 K, RCF  2.96, HOT  3.07, TRK  2.37, B4Z  1.75 | heat into the cell compartment 0.090 W =  1.6 % of 5.66 W | DS wall spread  349 mK -> air ~40.1 mm/s
+    warm-up (idle from cold): CELL at 60 min 0.07 K of 0.18 K; ramp at 60 min 0.07 K/h (limit 2.0 K/h [EB]) -> PASS
+    1 h dosing session after warm-up: CELL +  85 mK, ramp at 30 min 0.09 K/h -> PASS (MET-07 dosing trigger 2 K)
+
+  V3A same as V3, B2 merged behind the display
+    idle     rise CELL  0.18 K, DS  0.14 K, RCF  4.54, HOT  1.31, TRK  0.11, B4Z  1.31 | heat into the cell compartment 0.054 W =  1.7 % of 3.15 W | DS wall spread  197 mK -> air ~30.1 mm/s
+    dose_avg rise CELL  0.31 K, DS  0.28 K, RCF  5.29, HOT  1.98, TRK  2.37, B4Z  1.75 | heat into the cell compartment 0.090 W =  1.6 % of 5.66 W | DS wall spread  347 mK -> air ~40.0 mm/s
+    warm-up (idle from cold): CELL at 60 min 0.07 K of 0.18 K; ramp at 60 min 0.06 K/h (limit 2.0 K/h [EB]) -> PASS
+    1 h dosing session after warm-up: CELL +  84 mK, ramp at 30 min 0.09 K/h -> PASS (MET-07 dosing trigger 2 K)
+
+  V3 dosing: draft-shield inner wall temperatures relative to the draft-shield air (K):
+    roof under the draft shield              +0.009
+    draft-shield left wall                   +0.015
+    bay right wall (upper)                   +0.215
+    draft-shield rear wall (bay side)        +0.129
+    door                                     -0.134
+    bay roof                                 -0.134
+  air-speed scale (laminar cavity, H 0.1 m; an UPPER bound for the core at the pan): 50 mK -> 15 mm/s, 10 mK -> 7 mm/s. An inner pan shield whose walls all see the draft-shield air removes most of the spread at the pan; measure on the rig
+
+  V3 with the display at 2.0 W: CELL rise 0.33 K, heat into the cell 0.094 W
+  reference, one unzoned enclosure: 3.2 W -> steady 1.4 K, tau 46 min, ramp at 60 min 0.51 K/h
+  reference, one unzoned enclosure: 5.7 W -> steady 2.6 K, tau 46 min, ramp at 60 min 0.92 K/h
+  sanity: steady-state energy balance closes for every case (asserted); single-node Q/G check PASS
+
+OVERALL: ALL CHECKS PASS

@@ -15,7 +15,7 @@
 Final part numbers are fixed in Phase 4 | UNRESOLVED | Gate D | Phase 4 |
 | OI-06 | ~~TMC2209-LA availability~~ → RESOLVED: the "21 at LCSC" was the tray part number. The reel part TMC2209-LA-T (C2150710) has ~24k at JLC and ~27k at Digi-Key | CLOSED | — | — |
 | OI-07 | Internal check mass: 200 g on a receptor kinematic seat, geared-stepper lift (D-052) The lift puts ~5.5 J into the cell zone just before the span reading: mount the motor off the cell base and allow a settle time (power budget). Driver on B2 as decoder code 3 (D-076). | PROPOSED | Gate B | Phase 2 |
-| OI-08 | Board count and partition: 4 boards PROPOSED (D-042), B2/B3 merge open | PROPOSED | Gate B | Phase 2 |
+| OI-08 | Board count and partition: 4 boards (D-042). The packaging study recommends keeping B3 separate (D-080): merging adds cable past the bay and display-compartment heat, with no benefit at the cell. Closes when Gate B approves | PROPOSED | Gate B | Phase 2 |
 | OI-09 | ~~Power budget and IRM derating~~ → RESOLVED by D-076 (`docs/phase2/POWER_BUDGET.md`): IRM-30-12 45 % and IRM-20-5 86 % margin at 45 °C / 108 VAC; fuses and eFuse settings set; B4 option C. Bring-up measurements in OI-41 | CLOSED (PROPOSED design) | — | — |
 | OI-10 | Verify Torbal AD520-specific manual specs (only the AD-series manual was reachable; it mentions internal auto-cal) | UNRESOLVED | Gate A note | Phase 2 |
 | OI-11 | ~~Masses plan~~ → CONFIRMED D-030 | CLOSED | — | — |
@@ -62,3 +62,9 @@ Final part numbers are fixed in Phase 4 | UNRESOLVED | Gate D | Phase 4 |
 - stepper stray field at 0.1–0.2 m.
 
 If the site is a detached garage, log a TMP117 for 1–2 weeks per season | UNRESOLVED | Gate C | Phase 3 rig |
+| OI-44 | Packaging rig and fit checks (D-080):
+- air speed at the pan (the ≤ 1 cm/s target can't be shown by analysis) and a TMP117 in each zone;
+- A&D FX-i rear-connector positions (scaled from an illustration);
+- fit of the tier-2/3 balances (Mettler MS-S/PB-S, Shimadzu UW/UX) in the 297 × 270 × 228 mm bay;
+- user's shield outline and stack height (with OI-21) | UNRESOLVED | Gate C | Phase 3 |
+| OI-45 | Enclosure panels: 12 panels exceed the X2D bed. Split prints with lap joints, or SendCutSend aluminium sheet? Also: whether ENV-02 counts cords and plugs, and whether the 343 mm height is acceptable | UNRESOLVED | Gate B (decision) | User |
