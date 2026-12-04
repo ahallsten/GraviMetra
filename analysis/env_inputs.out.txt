@@ -1,0 +1,174 @@
+Environment inputs for the EMFC error budget (Config E).  Tags: [S#] ENV_INPUTS.md 11, [SM], [EB], [MECH],
+[MC], [ASSUMED].  Vibration uses the servo study's coupling (imported model, unchanged).
+
+1. Floor and bench vibration (vertical; SM coupling, 500 g unless noted)
+------------------------------------------------------------------------
+   SM quiet-slab spectrum [SM, ASSUMED]: 500 g SD 0.172 mg (0.33 s), x10 1.695 mg  (reproduces SM 6)
+   Share of the vibration-only SD^2 by band (SM spectrum, 500 g):
+     0.33 s: 0.001-0.5 Hz   39%, 0.5-1 Hz   23%, 1-2 Hz   29%, 2-3 Hz    2%, 3-5 Hz    6%, 5-10 Hz    1%, 10-30 Hz    0%, 30-4000 Hz    0%
+     0.90 s: 0.001-0.5 Hz   96%, 0.5-1 Hz    3%, 1-2 Hz    0%, 2-3 Hz    0%, 3-5 Hz    0%, 5-10 Hz    0%, 10-30 Hz    0%, 30-4000 Hz    0%
+   Sensitivity: 500 g SD from 1 um/s rms in ONE 1/3-octave band (flat inside the band), mg per um/s:
+     f_c Hz       0.2    0.5      1    1.6      2    2.5   3.15      4      5      8   12.5     20   31.5     50
+     0.33 s      0.064  0.143  0.186  0.113  0.053  0.011  0.001  0.012  0.010  0.004  0.001  0.001  0.000  0.000
+     0.66 s      0.060  0.093  0.026  0.001  0.006  0.005  0.001  0.002  0.001  0.000  0.000  0.000  0.000  0.000
+     0.90 s      0.056  0.055  0.001  0.005  0.002  0.001  0.001  0.001  0.000  0.000  0.000  0.000  0.000  0.000
+     -> above ~5 Hz the sinc^3 window rejects the floor; 1-3 Hz (0.33 s) and < 1 Hz set the SD.
+   SM spectrum vs sourced levels, as 1/3-octave band rms velocity (um/s):
+       f Hz    SM x1   SM x10     NLNM     NHNM     VC-E     VC-A
+        0.2    0.510    5.104    0.013    2.216     3.12     50.0
+          1    0.244    2.444    0.000    0.112     3.12     50.0
+          2    0.742    7.421    0.000    0.095     3.12     50.0
+          4    2.378   23.780    0.000    0.325     3.12     50.0
+          8    2.690   26.900    0.000    0.590     3.12     50.0
+         16    1.910   19.104    0.000    0.508     3.12     50.0
+       31.5    1.356   13.558    0.000    0.361     3.12     50.0
+         63    0.824    8.244    0.000    0.255     3.12     50.0
+   Composite floor spectra -> 500 g: vibration-only SD (mg) and equivalent multiple of the SM spectrum
+   (EB limits: 5.7x at 0.33 s, 9.6x at 0.66 s, 11.2x at 0.9 s; total SD adds placement/temp/draft and the
+    zero reading per EB 3).  FTA check: overall rms velocity 1-80 Hz vs 'residential background <= 50 VdB'
+    = 8.0 um/s [S2].
+     case                                         v 1-80Hz  SD 0.33   x SM  SD 0.66   x SM  SD 0.90   x SM tot 0.33 tot 0.9
+     seismic only, log-mean NLNM/NHNM                  0.0    0.022    0.1    0.019    0.2    0.017    0.2     0.26    0.25
+     seismic only, NHNM (noisy site)                   1.7    0.294    1.7    0.254    2.5    0.222    2.6     0.39    0.34
+     nominal: NHNM-NLNM mean + VC-E 4-80 Hz           11.5    0.066    0.4    0.021    0.2    0.017    0.2     0.26    0.25
+       + bench over a leg (60 Hz, Q 10)               27.5    0.066    0.4    0.021    0.2    0.017    0.2     0.26    0.25
+       + light bench mid-span (15 Hz, Q 20)           36.9    0.076    0.4    0.021    0.2    0.017    0.2     0.27    0.25
+     quiet+: NHNM + VC-D 4-80 Hz                      23.2    0.319    1.9    0.255    2.5    0.222    2.6     0.41    0.34
+     VC-E extended down to 1 Hz (Gordon def.)         13.6    0.911    5.4    0.142    1.4    0.048    0.6     0.95    0.26
+     busy: NHNM + VC-A 4-80 Hz                       184.8    1.034    6.1    0.284    2.8    0.227    2.6     1.07    0.34
+       + bench over a leg (60 Hz, Q 10)              440.1    1.039    6.1    0.284    2.8    0.227    2.6     1.07    0.34
+       + light bench mid-span (15 Hz, Q 20)          591.4    1.196    7.1    0.296    2.9    0.231    2.7     1.22    0.34
+     bad: NHNM + ISO res. day 4-80 Hz                739.0    3.977   23.5    0.562    5.6    0.296    3.4     3.99    0.39
+       + bench over a leg (60 Hz, Q 10)             1760.4    3.998   23.6    0.564    5.6    0.297    3.4     4.01    0.39
+       + light bench mid-span (15 Hz, Q 20)         2365.6    4.647   27.4    0.658    6.5    0.334    3.9     4.65    0.42
+     VC-A extended down to 1 Hz                      217.5   14.602   86.1    2.277   22.5    0.748    8.7    14.61    0.79
+
+1b. A person near the bench: slab deflection, vertical motion and tilt (outside method)
+---------------------------------------------------------------------------------------
+   800 N person, 4 in slab, k 200 pci: characteristic length 451 mm, w(0) 9.1 um
+   slab / subgrade                      w 0.3 m   w 0.5 m   w 1.0 m   w 2.0 m tilt 0.3/0.9
+   3.5 in (IRC min), 100 pci (27 MPa/m)     12.62      9.69      3.79     -0.09      13.2 urad
+   3.5 in (IRC min), 200 pci (54 MPa/m)      8.34      5.91      1.68     -0.16      10.1 urad
+   3.5 in (IRC min), 300 pci (81 MPa/m)      6.48      4.34      0.95     -0.12       8.5 urad
+   4 in, 100 pci (27 MPa/m)               10.68      8.51      3.83      0.10      10.1 urad
+   4 in, 200 pci (54 MPa/m)                7.12      5.30      1.83     -0.11       7.9 urad
+   4 in, 300 pci (81 MPa/m)                5.58      3.95      1.11     -0.11       6.8 urad
+   (um; tilt = front feet at 0.3 m from the person, rear feet 0.6 m further back, rigid bench)
+   Walking past at 1.9 Hz steps: bench-foot motion ~ w(d)/2 sinusoid [ASSUMED shape] ->
+     d = 0.5 m: amplitude  2.65 um, 3.78e-04 m/s^2 ->   1.43 mg rms (0.33 s)   0.08 mg rms (0.66 s)   0.04 mg rms (0.90 s)
+     d = 1.0 m: amplitude  0.92 um, 1.31e-04 m/s^2 ->   0.50 mg rms (0.33 s)   0.03 mg rms (0.66 s)   0.02 mg rms (0.90 s)
+     d = 2.0 m: amplitude  0.05 um, 7.56e-06 m/s^2 ->   0.03 mg rms (0.33 s)   0.00 mg rms (0.66 s)   0.00 mg rms (0.90 s)
+   Tilt about the fulcrum axis: dW/dtheta = (K_g + W g dz_c) / (a g)  [MECH 4 #5]
+     |K_g| = 2 % of K_tot (1.2 mN m/rad): 0.012 mg/urad (zero term)
+     |K_g| = 20 % of K_tot (11.8 mN m/rad): 0.120 mg/urad (zero term)
+     load term at 500 g with the coupling line 2.0 mm off the fulcrum plane: 0.099 mg/urad
+   -> a person stepping up to the bench tilts it 7-13 urad (slab only; a wooden bench that is leaned on adds more): 0.08-1.6 mg zero step.
+
+2. Garage and cell temperature (swing, max hourly ramp)
+-------------------------------------------------------
+   Outdoor mean daily range, 10 US stations, NCEI 1991-2020 normals [S8]: 5.5-16.9 K, median 10.4 K (Denver 14.3-16.9, Seattle Jan 5.7).
+   case                                     out swing out K/h  garage   K/h cell t1h   K/h cell t2h   K/h cell t4h   K/h
+   nominal: DR 10 K, summer day 14.5 h           10.0    1.70     5.5  1.10      5.0  1.03      4.4  0.74      3.3  0.53
+   nominal: DR 10 K, winter day 9.5 h            10.0    2.24     6.5  2.14      5.7  1.07      4.7  0.84      3.3  0.59
+   high plains mean: DR 17 K, summer             16.9    2.89     9.3  1.87      8.5  1.75      7.5  1.27      5.6  0.90
+   clear dry day: DR 26 K, winter                25.4    5.70    16.6  5.46     14.4  2.72     12.0  2.15      8.5  1.50
+   garage = attached-garage regression on trailing outdoor averages (Ecotope 2015 Eq. 6, Table 22, Pacific NW
+   field data) [S9]; cell = first-order lag of the garage air [ASSUMED tau].  Detached garage: no measured model
+   found -> ASSUMED 0.8 x outdoor swing and ramp.
+   Ecotope model, 24 h sinusoid: garage/outdoor amplitude 0.46, lag 4.1 h; steady-state gain 0.756
+     smooth 24 h sinusoid, DR 10.0 K: outdoor max 1.31 K/h -> attached garage 0.61 K/h (the hourly-step rows above include a sunrise-kink artefact of the negative 'current' coefficient)
+     smooth 24 h sinusoid, DR 17.0 K: outdoor max 2.23 K/h -> attached garage 1.03 K/h (the hourly-step rows above include a sunrise-kink artefact of the negative 'current' coefficient)
+     smooth 24 h sinusoid, DR 25.4 K: outdoor max 3.32 K/h -> attached garage 1.54 K/h (the hourly-step rows above include a sunrise-kink artefact of the negative 'current' coefficient)
+   Garage door opened in winter [ASSUMED: garage air -5 K within 5 min, recovers with tau 30 min]:
+     cell tau 1 h: peak -1.36 K, max rate 4.78 K/h
+     cell tau 2 h: peak -0.85 K, max rate 2.44 K/h
+     cell tau 4 h: peak -0.50 K, max rate 1.23 K/h
+   A&D microbalance room recommendation [S7]: <= 4 K/day and <= 0.2 K/30 min (0.4 K/h); RH <= 10 %/day.
+
+3. Air: density, buoyancy, pressure, drafts, warm pan
+-----------------------------------------------------
+   Air density, CIPM-2007 [S11] (kg/m^3):
+     15 C: 1013 hPa/50 % 1.2216, 85 % 1.2189, 980 hPa 1.1814, 840 hPa/30 % (Denver) 1.0136
+     20 C: 1013 hPa/50 % 1.1993, 85 % 1.1957, 980 hPa 1.1598, 840 hPa/30 % (Denver) 0.9954
+     30 C: 1013 hPa/50 % 1.1555, 85 % 1.1491, 980 hPa 1.1173, 840 hPa/30 % (Denver) 0.9600
+     sensitivities at 20 C: -0.369 %/K, +0.0992 %/hPa, -0.0087 %/%RH. Weather +-30 hPa = +-3 %; 15->30 C = -5.4 %
+   Reading of powder vs its conventional mass, span adjusted with steel in the SAME air (not a balance error):
+     rho 1.55 g/cm^3: -6.24 ppm per +1 % air density -> -0.062 mg at 10 g, -3.25 mg at 520 g; weather +-3 %: 0.19 mg at 10 g
+     rho 1.60 g/cm^3: -6.00 ppm per +1 % air density -> -0.060 mg at 10 g, -3.12 mg at 520 g; weather +-3 %: 0.18 mg at 10 g
+     rho 1.66 g/cm^3: -5.73 ppm per +1 % air density -> -0.057 mg at 10 g, -2.98 mg at 520 g; weather +-3 %: 0.17 mg at 10 g
+   Steel test mass, NO re-adjust, 15->30 C at constant p: apparent span change +0.55 ppm/K (0.29 mg/K at 520 g) = the air, not the balance -> correct MET-06 test data for buoyancy.
+   200 g check mass 7950 vs E2 8000 kg/m^3: volume difference 0.157 cm^3 -> 0.189 mg, changes 5.7 ug for 3 % air (negligible)
+   Force from a pressure difference across the pan (a uniform pressure change gives none):
+     pan D90  :    648.7 mg per Pa
+     pan D130 :   1353.5 mg per Pa
+     stem D10 :      8.0 mg per Pa
+   Housing 10 L vented only through a 1 mm x 5 mm annular gap at r 5 mm [ASSUMED]: tau = 2.4 ms
+     weather ramp 1 hPa/h      : dp = 6.8e-05 Pa ->   0.092 mg if it acts on a D130 pan,  0.0005 mg on a D10 stem
+     wind gusts 1 Pa/s [ASSUMED]: dp = 2.4e-03 Pa ->   3.298 mg if it acts on a D130 pan,  0.0195 mg on a D10 stem
+     door slam 20 Pa/s [ASSUMED]: dp = 4.9e-02 Pa ->  65.966 mg if it acts on a D130 pan,  0.3903 mg on a D10 stem
+   Drafts: dynamic pressure q = rho v^2/2 on a D130 pan, force ~ C q A with C = 1 [ASSUMED bound]:
+     v  0.5 cm/s: q  0.015 mPa ->  0.020 mg (D90 0.010)
+     v  1.0 cm/s: q  0.060 mPa ->  0.081 mg (D90 0.039)
+     v  2.0 cm/s: q  0.240 mPa ->  0.325 mg (D90 0.156)
+     v  5.0 cm/s: q  1.499 mPa ->  2.029 mg (D90 0.973)
+     v 20.0 cm/s: q 23.986 mPa -> 32.465 mg (D90 15.560)
+     free-convection velocity scale sqrt(g dT/T L), L 0.1 m, dT 0.1 K: 1.8 cm/s (upper bound)
+     free-convection velocity scale sqrt(g dT/T L), L 0.1 m, dT 0.5 K: 4.1 cm/s (upper bound)
+     free-convection velocity scale sqrt(g dT/T L), L 0.1 m, dT 2.0 K: 8.2 cm/s (upper bound)
+     EPA 40 CFR 1065.190(b) recommends <= 5 cm/s supply/return air velocity in PM-filter weighing rooms [S13].
+   Hand-warmed pan [ASSUMED pan masses, h = 5 W/m^2K natural convection, both faces]:
+     Al 1.0 mm D130  :  35.8 g, tau =  4.1 min -> a tared offset decays 12 % in a 30 s throw
+     304 0.6 mm D130 :  62.9 g, tau =  4.0 min -> a tared offset decays 12 % in a 30 s throw
+     Al 1.0 mm D90   :  17.2 g, tau =  4.1 min -> a tared offset decays 12 % in a 30 s throw
+     Free-convection updraft, 1 kg steel cylinder, mK range: -1.1..-1.3 ug/mK [S12] = 109.125 mg/K per m^2 (linear, mK only) -> D130 pan both faces: 0.029 mg per 10 mK
+
+4. Electrostatics: image force of a charged object on the grounded pan
+----------------------------------------------------------------------
+   Sphere of radius r at potential V, centre at distance d from a grounded plane (d >> r): F = pi eps0 r^2 V^2 / d^2
+     printed outlet lip, 1 kV   r 1 cm, d 4 cm:    0.177 mg
+     printed outlet lip, 5 kV   r 1 cm, d 4 cm:    4.432 mg
+     shield wall patch, 1 kV    r 2 cm, d 5 cm:    0.454 mg
+     shield wall patch, 10 kV   r 2 cm, d 5 cm:   45.383 mg
+     sleeve / hand, 5 kV        r 5 cm, d 15 cm:    7.879 mg
+     dissipative part, 100 V    r 2 cm, d 4 cm:    0.007 mg
+   Unshielded 1 nC (e.g. 10 g of powder at 1e-7 C/kg [ASSUMED]) 5 cm from a grounded surface: 0.09 mg; inside a grounded metal pan most field lines end on the pan, so the net force is a fraction of this.
+   Charge decay of a 10 pF printed part bonded through 1e+06 ohm: tau = 0.01 ms
+   Charge decay of a 10 pF printed part bonded through 1e+09 ohm: tau = 10 ms
+   Charge decay of a 10 pF printed part bonded through 1e+11 ohm: tau = 1e+03 ms
+
+5. Humidity
+-----------
+   Adsorbed water on metal: >= 0.42 ug/cm^2 at room air [S14]; over 400 cm^2 [ASSUMED] = 0.17 mg in total; an RH step moves a fraction of it over minutes-hours (zero, tared).
+   Nitrocellulose equilibrium moisture ~2.0 % (12.6 % N) / 1.5 % (13.15 % N) at 70 % RH, 30 C [S15].
+   Uptake of a 10 g charge in a 60 s exposure after an RH step, Fickian slab, dM_eq = 1 % of mass [ASSUMED]:
+     D 1e-13 m^2/s, half-thickness 0.25 mm:  1.11 % of dM_eq ->   1.11 mg;  after 1 h in the hopper:  0.071 mg per 60 s
+     D 1e-13 m^2/s, half-thickness 0.50 mm:  0.55 % of dM_eq ->   0.55 mg;  after 1 h in the hopper:  0.036 mg per 60 s
+     D 1e-12 m^2/s, half-thickness 0.25 mm:  3.50 % of dM_eq ->   3.50 mg;  after 1 h in the hopper:  0.226 mg per 60 s
+     D 1e-12 m^2/s, half-thickness 0.50 mm:  1.75 % of dM_eq ->   1.75 mg;  after 1 h in the hopper:  0.113 mg per 60 s
+     D 1e-11 m^2/s, half-thickness 0.25 mm: 11.06 % of dM_eq ->  11.06 mg;  after 1 h in the hopper:  0.714 mg per 60 s
+     D 1e-11 m^2/s, half-thickness 0.50 mm:  5.53 % of dM_eq ->   5.53 mg;  after 1 h in the hopper:  0.357 mg per 60 s
+   [D for graphite-glazed NC kernels ASSUMED 1e-13..1e-11 m^2/s; no measured value found]
+
+6. Magnetic field levels (dipole estimates; the coil-dipole coupling is in MC 5)
+--------------------------------------------------------------------------------
+   Earth: ~50 uT total, ~20 uT horizontal in the US [ASSUMED from WMM maps; MC 5 uses 20 uT horizontal].
+     NEMA17 stepper, external dipole 0.005 A m^2 [ASSUMED] on-axis B at 0.1/0.2/0.3 m: 1.00 / 0.12 / 0.04 uT
+     NEMA17 stepper, 0.05 A m^2 [ASSUMED]                 on-axis B at 0.1/0.2/0.3 m: 10.00 / 1.25 / 0.37 uT
+     magnetised steel vise / tool, 0.5 A m^2 [ASSUMED]    on-axis B at 0.1/0.2/0.3 m: 100.00 / 12.50 / 3.70 uT
+   Coil-dipole coupling [MC 5]: 2.4 ppm of FS torque per 20 uT horizontal -> 0.12 ppm per uT of change (0.06 mg/uT at 520 g) when a steel object moves between adjust and reading.
+
+7. Gravity
+----------
+   Tides: lunar 110 + solar 51 uGal (2GMR/d^3), x1.16 -> spring-tide p-p ~279 uGal = 0.28 ppm = 0.15 mg at 520 g; max rate 0.072 ppm/h
+   Relocation (GRS80 normal gravity, free-air -3.086e-6 m/s^2 per m): +1 m height 0.31 ppm (0.16 mg at 520 g); 1 km north at 40 deg 0.817 ppm; equator->pole 0.53 %
+   -> span terms; the internal check mass is weighed in the same g, so an on-site adjust (MET-07) removes them.
+
+8. Sanity checks
+----------------
+   - SM coupling rebuilt: 500 g SD, sinc^3 0.33 s = 0.172 mg (SM 0.172), x10 1.695 (SM 1.695): PASS
+   - VC-A converted to an ASD integrates back to 49.8 um/s in the 10 Hz band (50): PASS
+   - NHNM at 10 Hz = -91.50 dB (Peterson table: -108.73 + 17.23 = -91.50): PASS
+   - Winkler plate: kei form at r=0 equals P/(8 sqrt(kD)) = 9.10 um: PASS
+   - CIPM-2007 rho(20 C, 1013.25 hPa, 50 %) = 1.1993 vs ideal-gas humid 1.1989 (Z = 0.99961): PASS
+   - buoyancy: steel sample with a steel adjust reads its conventional mass in any air (-1.1e-16): PASS
+   - tidal p-p 279 uGal is in the 200-300 uGal range quoted for spring tides: PASS

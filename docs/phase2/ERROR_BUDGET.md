@@ -256,6 +256,9 @@ p95 of the maximum error over 0–520 g, including 0.2 mg of hysteresis:
    - Km(A+B) becomes 2.7–2.95 and P0 20–24 mW; with the Ø30 × 10 rig magnet, ~30 mW.
    - The budget holds: 1.01 mg at 520 g (k = 2).
 11. **Power budget:** B4's heat rises with load: 46 mW from empty to 520 g with the proposed 6 V supply (option C), 91 mW with the drawn 12 V LDOs. That makes it a span term, worth 0.16 ppm after B4 TMP117 compensation.
+12. **Environment research (D-079):** a busy-garage floor is 6.1× the assumed spectrum, so the 0.33 s window fails at 500 g and the 0.66–0.9 s high-load window is mandatory.
+    - New terms not in this budget: tilt from the operator stepping up (0.08–1.6 mg zero step, which sets |K_g| ≤ ~2 % of K_tot), the hand-warmed pan, and buoyancy on steel test masses during MET-06 tests (+0.55 ppm/K apparent).
+    - The cell ramps of 1 / 2 / 5 K/h are confirmed by measured garage data (0.6–1.5 K/h, attached).
 10. **Sourcing:** D-064's shunt "TCR ≤ 0.2 ppm/K" is a typical value. No catalogue foil part guarantees it as a maximum; the Z201's worst case is ±0.6 ppm/K. The B4 heat test and auto-adjust cover it.
 
 ## 12. Rig checks (Phase 3)

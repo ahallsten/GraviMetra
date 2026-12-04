@@ -44,7 +44,7 @@ Final part numbers are fixed in Phase 4 | UNRESOLVED | Gate D | Phase 4 |
 - Production size by RFQ, merged with OI-27 | UNRESOLVED | Gate C | Phase 3 (rig purchase) |
 | OI-30 | Passive temperature-compensator shunt experiment: Carpenter Temperature Compensator 30 strip across the pot (D-062). Get the datasheet curves (Type 1/2/3) and a small-quantity source, then measure k = d(shunt flux)/dT and the residual tempco on the rig | UNRESOLVED | Gate C | Phase 3 rig |
 | OI-31 | Optical position sensor: OPR2100 is Active, datasheet Rev G 06/2022, 770 at Digi-Key ($11.51). It is six separate PIN chips (D / C\|E / B\|F / A), so the fine split is a gap between two chips. Outer cells serve as the coarse channel. Rig drift and noise test against D-067/D-074 (≤ 1 nm/√Hz, ≤ 100 nm per 60 s); the monolithic Hamamatsu S4349 quadrant is the comparison part The LED current is cell heat (~25 mW at 20 mA, as much as the coil and heater): use the lowest DC current that meets ≤ 1 nm/√Hz. | UNRESOLVED (test) | Gate C | Phase 3 rig |
-| OI-32 | Garage floor vibration. The 500 g SD reaches 1 mg at 5.7× the assumed spectrum (0.33 s window) or 11× (0.9 s load-adaptive window, D-073). Measure on the rig, using the EMFC at 520 g as the seismometer; beyond ~11×: isolation or geophone feed-forward | UNRESOLVED | Gate C | Phase 3 rig |
+| OI-32 | Floor and walking disturbances. Sourced cases put the 500 g SD at 0.4–6× the servo spectrum with the 0.33 s window and ≤ 3.4× with the 0.9 s window (limit 11×), so the high-load window is mandatory (D-079). Rig: spectrum below 3 Hz with the EMFC at 520 g, a person walking at 0.5 / 1 / 2 m, and the zero step when the operator steps up | UNRESOLVED | Gate C | Phase 3 rig |
 | OI-33 | Coil soft-off on SAFE (~0.5 s RC) plus elastomer-faced lever stops: **decision CONFIRMED by D-070**. Remaining: rig impact test (stop arrival speed and peak force ≤ 1 kg-equivalent, MET-11) Add the mains-loss case (D-077) and a mains-pull test at full load. | UNRESOLVED (test only) | Gate C | Phase 3 rig |
 | OI-34 | MET-04 linearity path: measure the ADS1263 INL shape on the rig. **9-point linearity adjustment with the D-030 masses is the baseline (D-072)**: ≤ 0.87 mg p95 even for a rough INL at the datasheet max. PWM-DAC duty measurand (M3) stays the fallback | UNRESOLVED | Gate C | Phase 3 rig |
 | OI-35 | Coil manufacture: 4 × AWG 37 in hand on the Al bobbin, hand-wound on a **printed winding jig (D-070 CONFIRMED; jig design in `mech/coil_winder/`)**. Rig checks: radial build vs the 3.0 mm window, hairpin joint, residual heater force and coupling at 25 kHz, slit vs solid bobbin (ζ 0 vs 2.6) | IN PROGRESS (jig design) | Gate C | Phase 2 (jig) / Phase 3 rig (coil) |
@@ -55,3 +55,10 @@ Final part numbers are fixed in Phase 4 | UNRESOLVED | Gate D | Phase 4 |
 | OI-40 | Mains-loss coil soft-off (D-077): the IRM-30-12 holds 12 V only 0.29–0.39 s against ~1.5 s needed. Choose (a) PWR_FAIL + 6.8 mF hold-up on the B4 branch (recommended) or (b) elastomer stops ≤ 2 kN/m | UNRESOLVED | Gate B (decision) | User |
 | OI-41 | Power bring-up measurements: wall power per state, lowest reliable trickler run current, motor case temperature, IRM efficiency, B1 temperature after a soak, USB current, B4 thermal map empty vs 520 g, 2.25 MHz ripple on the B4 analog rail | UNRESOLVED | Gate C | Phase 3 rig |
 | OI-42 | ADC VREF+ choice decides whether touch is ratiometric: below 3.3 V (VREFBUF or external), the top of the touch plate range clips, so touch needs a two-point calibration | UNRESOLVED | Phase 4 | Phase 4 |
+| OI-43 | Tilt and other environment terms (D-079), rig tests:
+- tilt sensitivity (keep \|K_g\| ≤ ~2 % of K_tot, or compensate from an accelerometer);
+- hand-warmed pan offset and its decay;
+- powder moisture drift at 85 % RH;
+- stepper stray field at 0.1–0.2 m.
+
+If the site is a detached garage, log a TMP117 for 1–2 weeks per season | UNRESOLVED | Gate C | Phase 3 rig |

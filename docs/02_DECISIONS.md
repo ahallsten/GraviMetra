@@ -234,3 +234,19 @@ Format: ID · date · decision · status · alternatives considered · evidence.
     Applied to CONTROLLER_IO.md at the CubeMX pass (OI-18).
 
   · **PROPOSED (Gate B)** · evidence: `analysis/display_timing.out.txt` (27 checks pass).
+- **D-079** 2026-11-22 · Environment inputs (`docs/phase2/research/ENV_INPUTS.md`, sources S1–S17) applied to the error budget.
+  - **The load-adaptive high-load window (0.66–0.9 s above ~100 g, D-073) is mandatory, not optional.** Sourced floors put the 500 g SD at:
+    - 0.4× the servo spectrum on a quiet slab;
+    - 6.1× in a busy garage (VC-A), which fails with the 0.33 s window;
+    - 23.5× on an ISO residential-day floor.
+
+    With the 0.9 s window the worst of these is ≤ 3.4×, against a limit of 11×. The dominant 500 g threat is a person walking within 1 m: 0.5–1.4 mg rms at 0.33 s, ≤ 0.08 mg at 0.66–0.9 s.
+  - **New term: tilt.** An operator stepping up to the bench tilts it 7–13 µrad, which gives a 0.08–1.6 mg zero step through K_g and the coupling offset. Keep |K_g| ≤ ~2 % of K_tot, not the ±20 % tuning range in EMFC_MECHANICS §4, and keep the coupling line within ~0.2 mm of the fulcrum plane, or add tilt compensation. Rig test OI-43.
+  - **Design rules:**
+    - the pan sits in one air volume (a pressure difference across it gives mg-level transients);
+    - every printed part within ~10 cm of the pan is dissipative and bonded to PE, because a floating dissipative part keeps its charge.
+  - **Temperature:** an attached garage ramps 0.6–1.5 K/h (0.46× the outdoor daily swing, lagged 4 h). The budget's 1 / 2 / 5 K/h cases stand. Aim for a cell thermal lag ≥ 2 h to clip door-opening spikes.
+  - **MET-06 verification:** air buoyancy on steel test masses causes an apparent +0.55 ppm/K span drift, so test data needs a correction from logged pressure, temperature and humidity.
+  - **Not balance errors:** buoyancy on powder (−6 ppm per +1 % air density) and powder moisture uptake (0.04–0.7 mg per 60 s at 10 g after equilibration; up to 11 mg after a fresh humidity step) are real effects on the charge, not on the balance.
+
+  · **PROPOSED (Gate B)** · evidence: `analysis/env_inputs.out.txt` (7 checks pass).
